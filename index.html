@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>S999 Crash</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;user-select:none}
+body{background:#070b18;color:#fff;display:flex;justify-content:center;align-items:center;min-height:100vh}
+.app{position:relative;width:100%;max-width:430px;height:820px;max-height:100vh;background:#0f1730;border-radius:22px;overflow:hidden;box-shadow:0 25px 60px rgba(0,0,0,.85);border:1px solid #2b4570;display:flex;flex-direction:column}
+.splash{position:absolute;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .45s,visibility .45s}
+.splash.hidden{opacity:0;visibility:hidden;pointer-events:none}
+#splash1{background:radial-gradient(400px 300px at 50% 0,rgba(22,184,42,.25),transparent),#101828}.wg-big{font-size:5.5rem;font-weight:900;font-style:italic;letter-spacing:-4px}.wg-big .w{color:#16b82a}.wg-big .g{color:#1c75e8}.wg-sub{font-size:1.55rem;font-weight:700;margin-bottom:28px}
+.bar-track{width:78%;height:8px;background:#363e4a;border-radius:6px;overflow:hidden}.bar-fill{height:100%;width:0%;background:linear-gradient(90deg,#16b82a,#1c75e8);transition:width .1s}
+#splash2{background:linear-gradient(180deg,#1e3a8a,#3b82f6 45%,#7dd3fc 80%,#fef08a);justify-content:space-between;padding:45px 20px 25px}
+.crash-gold{font-size:3.9rem;font-weight:900;font-style:italic;background:linear-gradient(180deg,#fff078,#f59e0b,#d97706);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+.splashRocket{position:relative;width:180px;height:180px;margin:10px auto;display:flex;align-items:center;justify-content:center}
+.splashRocket .orbit{position:absolute;inset:0;border:3px solid rgba(255,255,255,.4);border-radius:50%;border-top-color:#4ade80;border-right-color:#facc15;animation:spinRing 2s linear infinite}
+@keyframes spinRing{to{transform:rotate(360deg)}}
+.splashRocket .rocket{font-size:74px;animation:rocketFly 1.6s ease-in-out infinite;filter:drop-shadow(0 0 20px rgba(250,204,21,.95))}
+@keyframes rocketFly{0%,100%{transform:translateY(14px) rotate(-18deg)}50%{transform:translateY(-18px) rotate(-18deg) scale(1.08)}}
+.splashRocket .flame{position:absolute;bottom:26px;font-size:30px;animation:flameFlick .18s infinite}
+@keyframes flameFlick{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.7}}
+.splashRocket .star1,.splashRocket .star2{position:absolute;font-size:18px;animation:twinkle 1s infinite}
+.splashRocket .star1{top:12px;left:14px}.splashRocket .star2{bottom:18px;right:12px;animation-delay:.5s}
+@keyframes twinkle{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.3)}}
+.splash2-bottom{width:100%;text-align:center}.pct{display:inline-block;background:#16b82a;color:#fff;font-size:.78rem;font-weight:800;padding:2px 10px;border-radius:4px;margin-bottom:6px}
+.splash2-bar{width:100%;height:7px;background:rgba(0,0,0,.35);border-radius:6px;overflow:hidden;margin-bottom:10px}.splash2-fill{height:100%;width:0%;background:#16b82a}
+.edu{font-size:.85rem;font-weight:600;margin-bottom:14px;text-shadow:0 1px 4px rgba(0,0,0,.4)}.cert{display:flex;gap:12px;background:rgba(15,23,42,.7);padding:10px;border-radius:10px;font-size:.72rem;color:#cbd5e1;text-align:left}
+.top-nav{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:linear-gradient(180deg,#1e3a8a,#2f54b8)}
+.clock{font-size:.88rem;font-weight:600;color:#dbeafe}.h-center{text-align:center}.round-id{font-size:.6rem;color:#bfdbfe}.h-title{font-size:1.45rem;font-weight:900;font-style:italic;background:linear-gradient(180deg,#fef08a,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.menuWrap{position:relative}.menuBtn{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.3);color:#fff;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer}
+.menuDrop{position:absolute;top:44px;right:0;background:#2a2f52;border:1px solid #facc15;border-radius:14px;min-width:210px;display:none;z-index:60;overflow:hidden}.menuDrop.show{display:block}
+.menuDrop button{width:100%;background:transparent;border:none;color:#fff;padding:13px 14px;text-align:left;font-weight:800;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.08);cursor:pointer}.menuDrop button:last-child{border-bottom:none}.menuDrop .on{color:#4ade80}.menuDrop .off{color:#f87171}.menuDrop small{display:block;font-size:10px;color:#94a3b8}
+.view{position:relative;flex:1;overflow:hidden;background:linear-gradient(180deg,#1e3a8a,#3b82f6,#60a5fa)}canvas{display:block;width:100%;height:100%}
+.hist{position:absolute;top:10px;left:8px;right:8px;display:flex;gap:5px;overflow-x:auto;z-index:12;scrollbar-width:none}.hist::-webkit-scrollbar{display:none}
+.pill{padding:4px 10px;border-radius:6px;font-size:.78rem;font-weight:800;color:#fff;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3)}.g{background:#16a34a}.b{background:#2563eb}.o{background:#ea8c00}.new{border:1.5px solid #fde047}
+.lb{position:absolute;top:44px;left:10px;width:132px;z-index:10;pointer-events:none;display:flex;flex-direction:column;gap:3px}
+.lb-h{background:rgba(15,23,42,.68);padding:3px 8px;border-radius:10px;font-size:.7rem;font-weight:700;display:flex;justify-content:space-between}.lb-r{background:rgba(15,23,42,.58);padding:2.5px 8px;border-radius:10px;font-size:.68rem;display:flex;justify-content:space-between;color:#cbd5e1}.lb-w{color:#fde047}
+.hud{position:absolute;top:38%;left:54%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;z-index:11}
+.ring{width:78px;height:78px;border-radius:50%;border:5px solid #facc15;background:rgba(15,23,42,.65);display:flex;align-items:center;justify-content:center;font-size:2.1rem;font-weight:900;margin:0 auto 6px;box-shadow:0 0 22px rgba(250,204,21,.5)}
+.bet-label{font-size:1.25rem;font-weight:800}.live{font-size:3.1rem;font-weight:900;text-shadow:0 0 20px rgba(74,222,128,.95),0 3px 8px rgba(0,0,0,.6)}
+.expl{font-size:2.9rem;font-weight:900;text-shadow:0 0 22px #f43f5e}.banner{font-size:1.45rem;font-weight:900;color:#facc15;line-height:1.1;margin-top:12px}
+.betMsg{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.7);padding:6px 12px;border-radius:999px;font-size:.75rem;font-weight:800;z-index:13;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.betMsg.win{color:#4ade80}.betMsg.lose{color:#f87171}.betMsg.info{color:#fde047}
+.betAreas{background:#0f1730;padding:8px 10px;display:flex;flex-direction:column;gap:8px}
+.bet-card{display:flex;background:#1e335c;border-radius:12px;border:1px solid #2e4c85;overflow:hidden}
+.mode-tabs{display:flex;flex-direction:column;width:34px;background:#152442;border-right:1px solid #2e4c85}.mode-tab{flex:1;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:#93c5fd;cursor:pointer}.mode-tab.active{background:linear-gradient(180deg,#3b82f6,#1d4ed8);color:#fff}
+.body{flex:1;padding:7px 10px;display:flex;flex-direction:column;gap:6px;min-width:0}.top-row{display:flex;gap:8px;align-items:center;justify-content:space-between}.col{flex:1;min-width:0}.a-title{text-align:center;font-size:.75rem;color:#bfdbfe;font-weight:700;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stepper{display:flex;align-items:center;justify-content:space-between;background:#13203b;padding:4px 8px;border-radius:16px;border:1px solid #2b4575}.mod{width:24px;height:24px;border-radius:50%;border:none;background:#16a34a;color:#fff;font-weight:900;cursor:pointer;flex-shrink:0}
+.bet-input{width:60px;background:transparent;border:none;color:#fff;text-align:center;font-size:1rem;font-weight:800;outline:none}.bet-input:disabled{opacity:.4}
+.autoBox{display:none;align-items:center;justify-content:center;gap:6px;background:#0f1a33;border:1px solid rgba(250,204,21,.4);border-radius:9px;padding:7px 9px}
+.autoBox.show{display:flex}
+.autoBox input{width:68px;background:#0a1128;border:1px solid #3a3f52;color:#fff;padding:6px 4px;border-radius:6px;text-align:center;font-weight:900;font-size:14px;outline:none}
+.autoBox .x{font-size:14px;color:#fff;font-weight:900}
+.autoTag{font-size:.65rem;background:#22c55e;color:#fff;padding:2px 7px;border-radius:999px;font-weight:900;white-space:nowrap}
+.action{width:108px;height:52px;border:none;border-radius:10px;font-size:1rem;font-weight:800;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(0,0,0,.3);flex-shrink:0}.orange{background:linear-gradient(180deg,#fbbf24,#d97706)}.green{background:linear-gradient(180deg,#22c55e,#15803d)}.red{background:linear-gradient(180deg,#ef4444,#b91c1c)}.autoBtn{background:linear-gradient(180deg,#3b82f6,#1d4ed8)}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.chip{background:#2563eb;border:1px solid #3b82f6;color:#fff;padding:4px 0;border-radius:6px;font-weight:700;cursor:pointer}
+.footer{display:flex;justify-content:center;padding:9px;background:#111d36}.balD{display:flex;gap:6px;background:#1a2d52;padding:4px 12px;border-radius:14px;color:#fde047;font-weight:800}
+.winOverlay{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:300}.winOverlay.show{display:flex}
+.winCard{background:linear-gradient(180deg,#2a2f52,#1a1e38);border:2px solid #facc15;border-radius:24px;padding:22px 20px;text-align:center;width:90%;max-width:300px;box-shadow:0 20px 40px rgba(0,0,0,.5)}.winCard .big{font-size:48px}.winCard .m{font-size:28px;font-weight:900;color:#facc15}.winCard .amt{font-size:26px;font-weight:900;color:#4ade80}.winCard button{margin-top:14px;background:#22c55e;color:#fff;border:none;width:100%;padding:13px;border-radius:12px;font-weight:900}
+.helpOverlay{position:fixed;inset:0;background:#0b0e1e;z-index:200;display:none;flex-direction:column}.helpOverlay.show{display:flex}.helpHead{padding:12px;display:flex;gap:10px;align-items:center;background:#151a30}.helpHead button{background:#232742;border:1px solid #3a3f5c;color:#fff;width:36px;height:36px;border-radius:50%}.helpBody{flex:1;overflow-y:auto;padding:14px;max-width:480px;margin:0 auto;width:100%}.helpHero{background:linear-gradient(135deg,#facc15,#22c55e);color:#000;border-radius:18px;padding:18px;text-align:center}.helpHero .big{font-size:44px}.helpCard{background:#262b52;border:1px solid rgba(250,204,21,.35);border-radius:16px;padding:14px;margin-top:12px}.helpCard h3{color:#facc15;margin-bottom:6px}.helpCard p,.helpCard li{font-size:13.5px;color:#cbd5e1;line-height:1.75}.helpCard ul{padding-left:16px}.helpEx{background:#0f1326;border:1px dashed #facc15;border-radius:12px;padding:12px;margin-top:10px;line-height:1.75}.helpEx b{color:#facc15}.helpClose{margin:14px 0 20px;background:#facc15;color:#000;border:none;width:100%;padding:13px;border-radius:12px;font-weight:900}.helpTag{display:inline-block;background:#22c55e;color:#fff;font-size:11px;padding:3px 9px;border-radius:999px;font-weight:900}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="splash" id="splash1"><div class="wg-big"><span class="w">W</span><span class="g">G</span></div><div class="wg-sub">Win Gaming</div><div class="bar-track"><div class="bar-fill" id="splash1Bar"></div></div></div>
+<div class="splash" id="splash2" style="background:linear-gradient(180deg,#1e3a8a,#3b82f6 45%,#7dd3fc 80%,#fef08a);justify-content:space-between;padding:45px 20px 25px"><div style="text-align:center;margin-top:15px"><div style="font-size:1.45rem;font-weight:900;font-style:italic;color:#fff">WG</div><div class="crash-gold">CRASH</div>
+<div class="splashRocket"><div class="orbit"></div><div class="star1">✨</div><div class="star2">⭐</div><div class="rocket">🚀</div></div>
+</div><div style="width:100%;text-align:center"><div class="pct" id="splash2Pct">0%</div><div class="splash2-bar" style="width:100%;height:7px;background:rgba(0,0,0,.35);border-radius:6px;overflow:hidden;margin-bottom:10px"><div class="splash2-fill" id="splash2Bar" style="height:100%;width:0%;background:#16b82a"></div></div><div class="edu">A game for fun, a game for education</div><div class="cert"><div style="font-size:1.7rem;font-weight:900;font-style:italic;color:#22c55e">WG</div><div><strong style="color:#fff">Trusted | Certified GLI • bmm testlabs</strong><br/>Certified by leading global authorities, ensuring 100% fair gameplay</div></div></div></div>
+
+<div class="top-nav"><div class="clock" id="clockText">06:36</div><div class="h-center"><div class="round-id">S999 - CRASH</div><div class="h-title">CRASH</div></div><div class="menuWrap"><button class="menuBtn" onclick="toggleMenu(event)">⋮</button><div class="menuDrop" id="menuDrop"><button onclick="toggleSound()"><span>🔊 Sound</span><span id="soundState" class="on">ON</span></button><button onclick="toggleMusic()"><span>🎵 Music</span><span id="musicState" class="on">ON</span></button><button onclick="testBlastSound()">💥 Test Blast <span>▶</span></button><button onclick="openHelp()">❓ Help <span>›</span></button></div></div></div>
+
+<div class="view"><div class="hist" id="historyStrip"></div><div class="lb" id="leaderboardBox"></div><div class="hud" id="centerHud"></div><div class="betMsg info" id="betMsg">Betting</div><canvas id="crashCanvas"></canvas></div>
+
+<div class="betAreas">
+<div class="bet-card"><div class="mode-tabs"><div class="mode-tab active" id="modeM0" onclick="toggleMode(0,'manual',this)">Manual</div><div class="mode-tab" id="modeA0" onclick="toggleMode(0,'auto',this)">Auto</div></div><div class="body"><div class="top-row"><div class="col"><div class="a-title">Area 1 <span id="autoTag0"></span></div><div class="stepper"><span style="font-size:.75rem;color:#93c5fd">Bet</span><button class="mod" onclick="adjustBet(0,0.5)">1/2</button><input type="number" class="bet-input" id="betInput0" value="10" min="1" max="1000"/><button class="mod" onclick="adjustBet(0,2)">x2</button></div></div><button class="action orange" id="btnArea0" onclick="handleAreaClick(0)">Betting</button></div><div class="autoBox" id="autoBox0"><input id="autoX0" value="2.00" type="number" step="0.1" min="1.1" /><span class="x">x</span></div><div class="chips"><button class="chip" onclick="setQuickBet(0,20)">20</button><button class="chip" onclick="setQuickBet(0,100)">100</button><button class="chip" onclick="setQuickBet(0,500)">500</button><button class="chip" onclick="setQuickBet(0,1000)">1,000</button></div></div></div>
+<div class="bet-card"><div class="mode-tabs"><div class="mode-tab active" id="modeM1" onclick="toggleMode(1,'manual',this)">Manual</div><div class="mode-tab" id="modeA1" onclick="toggleMode(1,'auto',this)">Auto</div></div><div class="body"><div class="top-row"><div class="col"><div class="a-title">Area 2 <span id="autoTag1"></span></div><div class="stepper"><span style="font-size:.75rem;color:#93c5fd">Bet</span><button class="mod" onclick="adjustBet(1,0.5)">1/2</button><input type="number" class="bet-input" id="betInput1" value="10" min="1" max="1000"/><button class="mod" onclick="adjustBet(1,2)">x2</button></div></div><button class="action orange" id="btnArea1" onclick="handleAreaClick(1)">Betting</button></div><div class="autoBox" id="autoBox1"><input id="autoX1" value="2.00" type="number" step="0.1" min="1.1" /><span class="x">x</span></div><div class="chips"><button class="chip" onclick="setQuickBet(1,20)">20</button><button class="chip" onclick="setQuickBet(1,100)">100</button><button class="chip" onclick="setQuickBet(1,500)">500</button><button class="chip" onclick="setQuickBet(1,1000)">1,000</button></div></div></div>
+</div>
+
+<div class="footer"><div class="balD">☪ <span id="balanceDisplay">100.00</span> PKR</div></div>
+</div>
+
+<div class="winOverlay" id="winOverlay" onclick="closeWin()"><div class="winCard" onclick="event.stopPropagation()"><div class="big">🚀</div><div class="m" id="winMult">2.50x</div><div class="amt" id="winAmt">+ 25 PKR</div><div style="letter-spacing:2px;font-weight:900;color:#cbd5e1;margin-top:6px">WIN</div><button onclick="closeWin()">OK</button></div></div>
+
+<div class="helpOverlay" id="helpOverlay"><div class="helpHead"><button onclick="closeHelp()">←</button><b>🚀 S999 CRASH <span style="color:#facc15">HELP</span></b></div><div class="helpBody">
+<div class="helpHero"><div class="big">🚀</div><h2>CRASH - Poora Guide</h2><p>Aaram se parho, sab samajh aa jayega</p><div style="margin-top:10px"><span class="helpTag">Betting</span> <span class="helpTag" style="background:#3b82f6">Flying</span> <span class="helpTag" style="background:#f59e0b;color:#000">Cash Out</span> <span class="helpTag" style="background:#ef4444">Blast</span></div></div>
+
+<div class="helpCard"><h3>👋 1. Khush Amdeed!</h3><p>Ye S999 CRASH hai. Upar Rocket urta hai, neeche aapki Bet chalti hai. Rocket jitna upar jayega, Multiplier utna barhega. Aapko Rocket ke Blast hone se pehle Cash Out karna hai. Blast ke baad Bet gayi, Cash Out ke baad WIN aapki.</p><p style="margin-top:8px">Ye game sirf fun ke liye hai. Choti Bet se khelo, sukoon se khelo.</p></div>
+
+<div class="helpCard"><h3>🎮 2. Screen Kya Kya Hai?</h3><ul><li><b>Upar History:</b> Pichle Round ke X - 1.86x, 9.39x, 2.04x... Is se andaza hota hai pichle Round kaise gaye.</li><li><b>Left List:</b> Dusre Players - unki Bet aur WIN. Ye sirf dekhne ke liye hai.</li><li><b>Beech me Rocket + X:</b> 1.00x se shuru hota hai, 1.50x, 2.00x, 5.00x tak jata hai.</li><li><b>Neeche Area 1 + Area 2:</b> Dono alag alag Bet hain. Dono me alag Bet laga sakte ho.</li><li><b>Sab se Neeche Balance:</b> Aapke paas kitne PKR hain.</li></ul></div>
+
+<div class="helpCard"><h3>💰 3. Betting - Bet Kaise Lagayen?</h3><p>Bet sirf <b>Betting Time</b> me lagti hai, jab upar 5,4,3,2,1 chal raha ho.</p><ul><li>Bet likho - jaise 10, 20, 100</li><li>Ya neeche wale button dabao - 20, 100, 500, 1000</li><li>1/2 dabao to Bet aadhi, x2 dabao to Bet double</li><li><b>Betting</b> wala button dabao - Bet lag jayegi, Balance se kat jayegi</li><li>Button <b>Laal Cancel</b> ban jayega - Cancel dabao to paise wapis</li></ul><div class="helpEx"><b>Bet Limit</b><br>Kam se kam <b>1 PKR</b><br>Zyada se zyada <b>1,000 PKR</b><br>Balance se zyada Bet nahi lagegi</div></div>
+
+<div class="helpCard"><h3>🚀 4. Flying - Rocket Urna</h3><p>Betting khatam hote hi Rocket urta hai. Multiplier barhta hai: 1.00x → 1.20x → 1.50x → 2.00x → 3.00x...</p><p>Flying me Bet ka button <b>Hara Cash Out</b> ban jata hai. Usme aapki abhi wali WIN likhi hoti hai - jaise Bet 10 hai aur abhi 1.50x hai to 15.00 likha hoga.</p><p>Flying me nayi Bet nahi lagti. Sirf Cash Out hota hai.</p></div>
+
+<div class="helpCard"><h3>💚 5. Cash Out - WIN Kaise Len?</h3><p>Jab dil kare, <b>Cash Out</b> dabao. WIN turant Balance me aa jayegi aur saamne WIN Card ayega.</p><div class="helpEx"><b>Bet x Multiplier = WIN</b><br>Bet 10, 1.50x par Cash Out = <b>15 PKR</b><br>Bet 10, 2.00x par Cash Out = <b>20 PKR</b><br>Bet 10, 2.50x par Cash Out = <b>25 PKR</b><br>Bet 100, 1.50x par Cash Out = <b>150 PKR</b><br>Bet 100, 3.00x par Cash Out = <b>300 PKR</b></div><p style="margin-top:8px">Jitni der karoge, WIN utni bari, lekin Blast ka khatra bhi utna zyada. Is liye jaldi Cash Out karna behtar hai.</p></div>
+
+<div class="helpCard"><h3>💥 6. Blast - Rocket Phatna</h3><p>Rocket kisi bhi waqt Blast ho sakta hai. Kabhi 1.10x par, kabhi 2.00x par, kabhi 10.00x par. Kisi ko pehle se nahi pata.</p><ul><li>Blast se pehle Cash Out kar liya = WIN aapki</li><li>Blast ho gaya aur Cash Out nahi kiya = Bet gayi, 0 WIN</li><li>Blast ke baad 3 second ruk kar naya Round shuru hota hai</li><li>Blast par Bara Flash + Ring + Dhuan + Awaz ayegi</li></ul></div>
+
+<div class="helpCard"><h3>🤖 7. AUTO - Bilkul Sahi Samjho</h3><p>Auto is liye hai ke aapko baar baar dabana na pade. <b>Auto ka matlab ye hai:</b></p><ul><li><b>Auto dabao</b> to neeche sirf ek box ayega - jaise <b>2.00 x</b></li><li>Wahan likho ke kis X par Cash Out ho - 1.50, 2.00, 3.00, jo dil kare</li><li>Uske baad <b>Bet khud lagegi</b> har Round me</li><li><b>Jab tak wo X nahi ayega, Cash Out NAHI hoga.</b> Rocket 1.10x, 1.50x, 1.90x se guzarta jayega, Cash Out rukega.</li><li><b>Jab wo X aa jayega, tabhi Cash Out hoga.</b> Misal: Auto 2.00x likha hai to 2.00x aate hi khud Cash Out ho jayega.</li><li>Agar Blast us X se pehle ho gaya - jaise Auto 2.00x hai aur Blast 1.50x par ho gaya - to Bet gayi, kyunki Cash Out ka waqt aaya hi nahi.</li><li>Agar Auto band karna hai to wapis <b>Manual</b> dabao.</li></ul><div class="helpEx"><b>Auto Misal - 1</b><br>Bet 10, Auto 2.00x<br>Rocket 2.00x tak gaya = <b>20 PKR WIN khud</b><br><br><b>Auto Misal - 2</b><br>Bet 10, Auto 3.00x<br>Rocket 1.80x par Blast = <b>Bet gayi, Cash Out hua hi nahi</b><br><br><b>Auto Misal - 3</b><br>Area 1 me Auto 1.50x, Area 2 me Auto 3.00x<br>Dono alag alag kaam karenge</div><p style="margin-top:8px">Auto me bhi Cancel ho sakta hai - Betting me Laal Cancel dabao to Bet wapis.</p></div>
+
+<div class="helpCard"><h3>📊 8. History Aur Players</h3><p><b>History:</b> Upar wale rang batate hain - <b>Hara</b> = chota X, <b>Neela</b> = darmiyana X, <b>Orange</b> = bara X. <b>NEW</b> wala sab se aakhri Round hai.</p><p><b>Players List:</b> Left me dusre logon ki Bet dikhti hai. Ye sirf game ko zinda dikhane ke liye hai, aapki Bet par iska koi asar nahi.</p></div>
+
+<div class="helpCard"><h3>🔊 9. Sound / Music / Blast Test</h3><p>Upar <b>3 Dot (⋮)</b> me 4 cheezen hain:</p><ul><li><b>Sound ON / OFF</b> - Bet, Cash, Blast ki awaz</li><li><b>Music ON / OFF</b> - Halki dhun, peeche bajti hai</li><li><b>Test Blast</b> - Bina game ke Blast ki awaz sun lo</li><li><b>Help</b> - Yehi Guide</li></ul><p>Rocket urte waqt Engine ki awaz ayegi - jitna upar jayega, awaz utni tez hogi. Blast par Engine band ho jayega aur Dhamaka ayega.</p></div>
+
+<div class="helpCard"><h3>❓ 10. Aam Sawaal</h3><p><b>Rocket kab Blast hoga?</b> Kisi ko nahi pata. Kabhi jaldi, kabhi der se. Yehi is game ka maza hai.</p><p><b>Dono Area me ek saath Bet laga sakte hain?</b> Haan. Area 1 aur Area 2 alag hain. Ek me Manual, dusre me Auto bhi rakh sakte ho.</p><p><b>Bet lagane ke baad badal sakte hain?</b> Betting me Cancel karke nayi Bet laga sakte ho. Flying me nahi.</p><p><b>Balance khatam ho gaya to?</b> Bet nahi lagegi. Choti Bet se khelo.</p><p><b>WIN kab milegi?</b> Cash Out dabate hi turant Balance me.</p><p><b>Auto me Bet har baar khud lagegi?</b> Haan, jab tak Auto ON hai aur Balance hai.</p></div>
+
+<div class="helpCard"><h3>🛡️ 11. Ahtiyat</h3><ul><li>Choti Bet se khelo</li><li>Jaldi Cash Out karo, lalach mat karo</li><li>Ek Round haar gaye to gussa me bari Bet mat lagao</li><li>Jeet gaye to thora ruk jao</li><li>Game ko fun samjho, pareshani mat banao</li></ul></div>
+
+<div class="helpCard" style="background:rgba(34,197,94,.12);border-color:#22c55e"><b style="color:#4ade80">💚 Tasali:</b><br>Har Round naya moka hai. Aaj nahi to kal sahi hoga. Sabar se khelo, Allah aapko kamyab kare! 🤲<br><br><b>S999 CRASH - Aapka Game, Aapki Jeet! 🚀</b></div>
+<button class="helpClose" onclick="closeHelp()">← WAPIS GAME PAR JAO</button>
+</div></div>
+
+<script>
+const canvas=document.getElementById('crashCanvas');const ctx=canvas.getContext('2d');
+let soundOn=true,musicOn=true,audioCtx=null,musicTimer=null,engineOsc=null,engineGain=null;
+function getCtx(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}
+document.addEventListener('pointerdown',()=>{try{getCtx()}catch(e){}},{once:true});
+function tone(f,d,t='sine',v=0.06,when=0){if(!soundOn)return;try{let c=getCtx(),o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(f,c.currentTime+when);o.type=t;g.gain.setValueAtTime(0.0001,c.currentTime+when);g.gain.linearRampToValueAtTime(v,c.currentTime+when+0.02);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+when+d);o.connect(g);g.connect(c.destination);o.start(c.currentTime+when);o.stop(c.currentTime+when+d+0.05)}catch(e){}}
+function musicTone(f,d,t='sine',v=0.02,when=0){if(!musicOn)return;try{let c=getCtx(),o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(f,c.currentTime+when);o.type=t;g.gain.setValueAtTime(0.0001,c.currentTime+when);g.gain.linearRampToValueAtTime(v,c.currentTime+when+0.05);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+when+d);o.connect(g);g.connect(c.destination);o.start(c.currentTime+when);o.stop(c.currentTime+when+d+0.05)}catch(e){}}
+function playMusic(){clearInterval(musicTimer);if(!musicOn)return;let notes=[440,523,659,784,659,523,587,659];let idx=0;musicTimer=setInterval(()=>{musicTone(notes[idx%notes.length],0.9,'sine',0.018);if(idx%4===0)musicTone(220,1.0,'sine',0.010);idx++},750)}
+function playBet(){tone(660,0.12,'sine',0.06);tone(880,0.14,'sine',0.05,0.07)}
+function playCash(){stopEngine();[880,1046,1318].forEach((f,i)=>tone(f,0.25,'sine',0.07,i*0.09))}
+function startEngine(){
+ if(!soundOn)return;try{let c=getCtx();stopEngine();
+  engineOsc=c.createOscillator();engineOsc.type='sawtooth';engineOsc.frequency.setValueAtTime(70,c.currentTime);
+  let osc2=c.createOscillator();osc2.type='sawtooth';osc2.frequency.setValueAtTime(75,c.currentTime);
+  engineGain=c.createGain();engineGain.gain.setValueAtTime(0.0001,c.currentTime);engineGain.gain.exponentialRampToValueAtTime(0.10,c.currentTime+0.4);
+  let filter=c.createBiquadFilter();filter.type='lowpass';filter.frequency.value=500;
+  engineOsc.connect(filter);osc2.connect(filter);filter.connect(engineGain);engineGain.connect(c.destination);
+  engineOsc.start();osc2.start();engineOsc._o2=osc2;
+ }catch(e){}
+}
+function engineUp(p){
+ if(!soundOn||!engineOsc)return;try{let c=getCtx(),t=c.currentTime;
+  engineOsc.frequency.setTargetAtTime(70+p*180,t,0.1);
+  if(engineOsc._o2)engineOsc._o2.frequency.setTargetAtTime(75+p*190,t,0.1);
+ }catch(e){}
+}
+function stopEngine(){if(engineOsc){try{engineOsc.stop();if(engineOsc._o2)engineOsc._o2.stop();}catch(e){}engineOsc=null;}}
+function playBlast(){
+ if(!soundOn) return;
+ try{
+  stopEngine();
+  let c=getCtx(); let t=c.currentTime;
+  let wasMusic=musicOn; if(wasMusic) clearInterval(musicTimer);
+  [55,48,38].forEach((f,i)=>{
+   let o=c.createOscillator(),g=c.createGain();
+   o.type='sine'; o.frequency.setValueAtTime(f,t+i*0.02); o.frequency.exponentialRampToValueAtTime(26,t+0.9+i*0.02);
+   g.gain.setValueAtTime(0.0001,t+i*0.02); g.gain.linearRampToValueAtTime(0.55-i*0.08,t+i*0.02+0.03); g.gain.exponentialRampToValueAtTime(0.001,t+1.1);
+   o.connect(g); g.connect(c.destination); o.start(t+i*0.02); o.stop(t+1.2);
+  });
+  let len=c.sampleRate*1.4, buf=c.createBuffer(1,len,c.sampleRate), d=buf.getChannelData(0);
+  for(let i=0;i<len;i++){ d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.2); }
+  let noise=c.createBufferSource(); noise.buffer=buf;
+  let nf=c.createBiquadFilter(); nf.type='lowpass'; nf.frequency.setValueAtTime(900,t); nf.frequency.exponentialRampToValueAtTime(90,t+1.3);
+  let ng=c.createGain(); ng.gain.setValueAtTime(0.65,t); ng.gain.exponentialRampToValueAtTime(0.001,t+1.4);
+  noise.connect(nf); nf.connect(ng); ng.connect(c.destination); noise.start(t);
+  for(let i=0;i<18;i++){
+   let tt=t+0.05+Math.random()*0.7;
+   let o2=c.createOscillator(),g2=c.createGain();
+   o2.type='square'; o2.frequency.setValueAtTime(1200+Math.random()*2500,tt);
+   g2.gain.setValueAtTime(0.0001,tt); g2.gain.linearRampToValueAtTime(0.06,tt+0.005); g2.gain.exponentialRampToValueAtTime(0.001,tt+0.09);
+   o2.connect(g2); g2.connect(c.destination); o2.start(tt); o2.stop(tt+0.12);
+  }
+  let o3=c.createOscillator(),g3=c.createGain(); o3.type='sine'; o3.frequency.setValueAtTime(70,t+0.15); o3.frequency.exponentialRampToValueAtTime(32,t+0.7);
+  g3.gain.setValueAtTime(0.0001,t+0.15); g3.gain.linearRampToValueAtTime(0.35,t+0.18); g3.gain.exponentialRampToValueAtTime(0.001,t+0.8);
+  o3.connect(g3); g3.connect(c.destination); o3.start(t+0.15); o3.stop(t+0.85);
+  if(navigator.vibrate) navigator.vibrate([180,60,120]);
+  setTimeout(()=>{ if(wasMusic&&musicOn) playMusic(); },1300);
+ }catch(e){}
+}
+function testBlastSound(){ document.getElementById('menuDrop').classList.remove('show'); if(!soundOn){ soundOn=true; let s=document.getElementById('soundState'); s.textContent='ON'; s.className='on'; } playBlast(); setMsg('💥 Blast','info'); }
+function toggleMenu(e){e.stopPropagation();document.getElementById('menuDrop').classList.toggle('show')}
+document.addEventListener('click',()=>{document.getElementById('menuDrop').classList.remove('show')});
+function toggleSound(){soundOn=!soundOn;let s=document.getElementById('soundState');s.textContent=soundOn?'ON':'OFF';s.className=soundOn?'on':'off'; if(!soundOn)stopEngine(); if(soundOn) tone(880,0.15,'sine',0.07)}
+function toggleMusic(){musicOn=!musicOn;let s=document.getElementById('musicState');s.textContent=musicOn?'ON':'OFF';s.className=musicOn?'on':'off';if(musicOn)playMusic();else clearInterval(musicTimer)}
+function openHelp(){document.getElementById('menuDrop').classList.remove('show');document.getElementById('helpOverlay').classList.add('show');history.pushState({help:true},'')}
+function closeHelp(){document.getElementById('helpOverlay').classList.remove('show');if(history.state&&history.state.help)history.back()}
+window.addEventListener('popstate',()=>{document.getElementById('helpOverlay').classList.remove('show')});
+document.addEventListener('click',()=>{if(musicOn&&!musicTimer)playMusic()},{once:true});
+
+let p1=0;const t1=setInterval(()=>{p1+=10;document.getElementById('splash1Bar').style.width=p1+'%';if(p1>=100){clearInterval(t1);document.getElementById('splash1').classList.add('hidden');let p2=0;const t2=setInterval(()=>{p2+=8;let c=Math.min(100,p2);document.getElementById('splash2Bar').style.width=c+'%';document.getElementById('splash2Pct').textContent=c+'%';if(c>=100){clearInterval(t2);setTimeout(()=>document.getElementById('splash2').classList.add('hidden'),250)}},90)}},90);
+setInterval(()=>{const d=new Date();document.getElementById('clockText').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')},1000);
+
+// --- S999 CONNECT - BALANCE EK HI SERVER SE ---
+let SUPABASE_URL = 'https://npbddzvajobwtbelialw.supabase.co';
+let SUPABASE_KEY = 'sb_publishable_94gVYGFNdCynYBkBsi5qsg_uFl9bNSg';
+let GAME_SECRET = 'S999-GAME-786-SECRET';
+let UID = new URLSearchParams(location.search).get('uid') || new URLSearchParams(location.search).get('id') || localStorage.getItem('s999_uid') || '';
+if(UID){ localStorage.setItem('s999_uid', UID); }
+let balance=0,state='COUNTDOWN',countdownStart=Date.now(),flightStart=0,explodedTime=0,multiplier=1,crashPoint=1,blastX=0,blastY=0,shake=0;
+async function s999_getBalance(){
+  if(!UID) return;
+  try{
+    let r = await fetch(SUPABASE_URL + '/rest/v1/rpc/game_get_balance', {method:'POST', headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'}, body: JSON.stringify({p_secret:GAME_SECRET, p_uid: UID})});
+    let b = await r.json();
+    if(typeof b === 'number' && b !== -999999){ balance = b; updBal(); }
+  }catch(e){}
+}
+async function s999_update(amount){
+  if(!UID) return;
+  try{
+    await fetch(SUPABASE_URL + '/rest/v1/rpc/game_balance', {method:'POST', headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'}, body: JSON.stringify({p_secret:GAME_SECRET, p_uid:UID, p_amount:Math.round(amount)})});
+    s999_getBalance();
+  }catch(e){}
+}
+s999_getBalance();
+const areas=[{bet:0,queued:false,active:false,cashedOut:false,auto:false,autoX:2},{bet:0,queued:false,active:false,cashedOut:false,auto:false,autoX:2}];
+let history=[1.42,2.04,1.05,3.40,1.49,5.63,9.12];
+let totalPlayers=56;
+function genPlayers(){ totalPlayers=35+Math.floor(Math.random()*50); let arr=[]; for(let i=0;i<8;i++){ arr.push({id:'***'+Math.floor(10+Math.random()*89),amount:Math.round((50+Math.random()*2500)*100)/100,target:1.15+Math.random()*4.5,won:false}); } return arr; }
+let livePlayers=genPlayers();
+let particles=[],frags=[],smoke=[],flash=0,ring=0;
+function resize(){canvas.width=canvas.parentElement.clientWidth;canvas.height=canvas.parentElement.clientHeight}window.addEventListener('resize',resize);resize();
+function renderHistory(){let h=document.getElementById('historyStrip');h.innerHTML='';history.forEach((v,i)=>{let d=document.createElement('div');d.className='pill '+(v>=5?'o':v>=2?'b':'g')+(i===history.length-1?' new':'');d.textContent=v.toFixed(2)+'X';h.appendChild(d)})}renderHistory();
+function renderLB(){let c=livePlayers.filter(p=>p.won).length+(state==='COUNTDOWN'?40:10);let html=`<div class="lb-h"><span>${state==='COUNTDOWN'?'Bet':'Prize ex'}</span><span>${c}/${totalPlayers}</span></div>`;livePlayers.forEach(p=>{html+=`<div class="lb-r"><span>${p.id}</span><span class="lb-w">● ${p.amount.toFixed(2)}</span></div>`});document.getElementById('leaderboardBox').innerHTML=html}renderLB();
+function updBal(){document.getElementById('balanceDisplay').textContent=balance.toFixed(2)}
+function setMsg(t,cls){let m=document.getElementById('betMsg');m.textContent=t;m.className='betMsg '+cls}
+function toggleMode(i,mode,el){ areas[i].auto=(mode==='auto'); el.parentElement.querySelectorAll('.mode-tab').forEach(t=>t.classList.remove('active')); el.classList.add('active'); document.getElementById('autoBox'+i).classList.toggle('show', areas[i].auto); document.getElementById('autoTag'+i).innerHTML=areas[i].auto?'<span class="autoTag">🤖 AUTO '+areas[i].autoX.toFixed(2)+'x</span>':''; if(areas[i].auto && state==='COUNTDOWN' && !areas[i].queued) autoPlaceBet(i); setMsg(areas[i].auto?'AUTO '+areas[i].autoX.toFixed(2)+'x':'Manual','info'); updateBtns(); }
+function getAutoX(i){let v=parseFloat(document.getElementById('autoX'+i).value)||2; v=Math.max(1.1,Math.min(20,v)); areas[i].autoX=v; document.getElementById('autoX'+i).value=v.toFixed(2); document.getElementById('autoTag'+i).innerHTML='<span class="autoTag">🤖 AUTO '+v.toFixed(2)+'x</span>'; return v}
+document.getElementById('autoX0').addEventListener('change',()=>getAutoX(0)); document.getElementById('autoX1').addEventListener('change',()=>getAutoX(1));
+function autoPlaceBet(i){ if(state!=='COUNTDOWN') return; if(areas[i].queued) return; let v=parseFloat(document.getElementById('betInput'+i).value)||0; if(v<1||v>1000||v>balance) { setMsg('Balance Kam','lose'); return; } balance=Math.round((balance-v)*100)/100; updBal(); s999_update(-Math.round(v)); areas[i].bet=v; areas[i].queued=true; playBet(); setMsg('Bet Lag Gayi','info'); updateBtns(); }
+function adjustBet(i,f){if(state!=='COUNTDOWN')return;let inp=document.getElementById('betInput'+i);let v=parseFloat(inp.value)||10;inp.value=Math.max(1,Math.min(1000,Math.round(v*f)))}
+function setQuickBet(i,a){if(state!=='COUNTDOWN')return;document.getElementById('betInput'+i).value=a}
+function handleAreaClick(i){ let a=areas[i]; if(state==='FLYING'&&a.active&&!a.cashedOut){a.cashedOut=true;if(multiplier>=10){setMsg('💥 10x ke baad LOSS','lose');a.active=false;crashPoint=multiplier;updateBtns();return}let win=Math.round(a.bet*multiplier*100)/100;balance=Math.round((balance+win)*100)/100;updBal();s999_update(Math.round(win));playCash();setMsg('WIN +'+win.toFixed(2),'win');document.getElementById('winMult').textContent=multiplier.toFixed(2)+'x';document.getElementById('winAmt').textContent='+ '+win.toFixed(2)+' PKR';document.getElementById('winOverlay').classList.add('show');updateBtns();return} if(state==='COUNTDOWN'&&a.queued){ let refund=a.bet; balance=Math.round((balance+refund)*100)/100;updBal();s999_update(Math.round(refund));a.bet=0;a.queued=false;setMsg('Cancel','info');updateBtns();return} if(state!=='COUNTDOWN'){setMsg('Flying Hai','lose');return} if(a.queued){setMsg('Bet Lagi Hai','info');return} let v=parseFloat(document.getElementById('betInput'+i).value)||0; if(v<1){setMsg('Min 1 PKR','lose');return} if(v>1000){setMsg('Max 1,000 PKR','lose');return} if(v>balance){setMsg('Balance Kam','lose');return} balance=Math.round((balance-v)*100)/100;updBal();s999_update(-Math.round(v));a.bet=v;a.queued=true;playBet();setMsg('Bet Lag Gayi','info');updateBtns(); }
+function updateBtns(){ areas.forEach((a,i)=>{ let btn=document.getElementById('btnArea'+i);let inp=document.getElementById('betInput'+i); inp.disabled=(state==='FLYING'); if(a.auto && state==='COUNTDOWN' && !a.queued){ btn.className='action autoBtn'; btn.innerHTML='🤖 Auto<br><span style="font-size:.7rem">Bet lagegi</span>'; } else if(state==='FLYING'&&a.active&&!a.cashedOut){btn.className='action green';btn.innerHTML='Cash Out<br><span style="font-size:.8rem">'+(a.bet*multiplier).toFixed(2)+'</span>'} else if(state==='COUNTDOWN'&&a.queued){btn.className='action red';btn.innerHTML='Cancel<br><span style="font-size:.8rem">'+a.bet.toFixed(2)+'</span>'} else if(state==='FLYING'){btn.className='action orange';btn.textContent='Flying...'} else{btn.className='action orange';btn.textContent='Betting'} }); }
+function closeWin(){document.getElementById('winOverlay').classList.remove('show')}
+function genCrash(){let r=Math.random();if(r<0.12)return 1.00+Math.random()*0.05;if(r<0.55)return 1.05+Math.random()*0.55;if(r<0.80)return 1.60+Math.random()*0.90;if(r<0.93)return 2.50+Math.random()*1.50;if(r<0.98)return 4.00+Math.random()*6.00;if(r<0.995)return 10+Math.random()*20;return 30+Math.random()*70}
+function spawnBlast(x,y){ blastX=x;blastY=y;flash=1;ring=0;shake=18;particles=[];frags=[];smoke=[]; for(let i=0;i<90;i++){let a=Math.random()*Math.PI*2;let s=2+Math.random()*7;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:3+Math.random()*7,alpha:1,c:i%3===0?'#fff':i%2===0?'#facc15':'#ef4444'})} for(let i=0;i<10;i++){frags.push({x,y,vx:(Math.random()-0.5)*8,vy:-Math.random()*6-2,rot:Math.random()*360,vr:(Math.random()-0.5)*20,alpha:1})} for(let i=0;i<14;i++){smoke.push({x:x+(Math.random()-0.5)*30,y:y+(Math.random()-0.5)*30,r:12+Math.random()*20,alpha:0.6})} }
+function drawEnv(p){
+ let w=canvas.width,h=canvas.height;
+ let g=ctx.createLinearGradient(0,0,0,h);
+ if(p<0.6){g.addColorStop(0,'#1e3a8a');g.addColorStop(0.6,'#3b82f6');g.addColorStop(1,'#93c5fd')}
+ else{g.addColorStop(0,'#020617');g.addColorStop(0.5,'#1e3a8a');g.addColorStop(1,'#60a5fa')}
+ ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ if(p>0.35){
+  let a=Math.min(1,(p-0.35)*2);
+  ctx.fillStyle='rgba(255,255,255,'+(a*0.9)+')';
+  for(let i=0;i<34;i++){ctx.beginPath();ctx.arc((i*97)%w,(i*53)%(h*0.6),(i%2)+1.4,0,Math.PI*2);ctx.fill()}
+  let hy=h*0.42+(p-0.35)*190;
+  ctx.strokeStyle='rgba(125,211,252,'+(a*0.8)+')';ctx.lineWidth=12;ctx.beginPath();ctx.arc(w/2,hy+520,540,Math.PI*1.12,Math.PI*1.88);ctx.stroke();
+  ctx.strokeStyle='rgba(74,222,128,'+(a*0.4)+')';ctx.lineWidth=4;ctx.beginPath();ctx.arc(w/2,hy+520,540,Math.PI*1.12,Math.PI*1.88);ctx.stroke();
+ }
+ let go=p*h*1.35;
+ if(go<h+150){
+  ctx.save();ctx.translate(0,go);
+  ctx.fillStyle='rgba(130,155,215,.55)';
+  [[15,145,28,70],[48,165,22,50],[85,155,34,60],[130,175,45,40],[295,160,25,55],[328,120,26,95],[365,165,35,50]].forEach(b=>ctx.fillRect(b[0],b[1],b[2],b[3]));
+  let wg=ctx.createLinearGradient(0,h-140,0,h);wg.addColorStop(0,'#3b82f6');wg.addColorStop(1,'#1d4ed8');ctx.fillStyle=wg;ctx.fillRect(0,h-140,w,140);
+  let px=w/2,py=h-78;
+  ctx.fillStyle='#94a3b8';ctx.beginPath();ctx.ellipse(px,py+4,118,28,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#3f7d44';ctx.beginPath();ctx.ellipse(px,py,108,24,0,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='#f59e0b';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(px,py,75,15,0,0,Math.PI*2);ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,.8)';ctx.font='900 italic 18px sans-serif';ctx.textAlign='center';ctx.fillText('WG',px,py+6);
+  ctx.fillStyle='#cbd5e1';ctx.fillRect(0,h-26,w,26);
+  ctx.restore()
+ }
+}
+function drawRocket(x,y,ang,thr){
+ ctx.save();ctx.translate(x,y);ctx.rotate(ang);
+ ctx.fillStyle='rgba(250,204,21,.25)';ctx.beginPath();ctx.arc(0,0,34,0,Math.PI*2);ctx.fill();
+ if(thr){
+  let fl=38+Math.sin(Date.now()*0.08)*12;
+  let fg=ctx.createLinearGradient(0,22,0,22+fl);fg.addColorStop(0,'#fff');fg.addColorStop(0.3,'#fde047');fg.addColorStop(0.75,'#f97316');fg.addColorStop(1,'rgba(239,68,68,0)');
+  ctx.fillStyle=fg;ctx.beginPath();ctx.moveTo(-11,22);ctx.lineTo(0,22+fl);ctx.lineTo(11,22);ctx.closePath();ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.7)';ctx.beginPath();ctx.moveTo(-5,22);ctx.lineTo(0,22+fl*0.6);ctx.lineTo(5,22);ctx.closePath();ctx.fill();
+ }
+ ctx.fillStyle='#dc2626';ctx.beginPath();ctx.moveTo(-14,6);ctx.lineTo(-27,27);ctx.lineTo(-12,22);ctx.closePath();ctx.fill();
+ ctx.beginPath();ctx.moveTo(14,6);ctx.lineTo(27,27);ctx.lineTo(12,22);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#f8fafc';ctx.beginPath();ctx.ellipse(0,2,16,26,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='rgba(255,255,255,.6)';ctx.beginPath();ctx.ellipse(-5,-4,4,10,0.3,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#ef4444';ctx.beginPath();ctx.moveTo(0,-35);ctx.quadraticCurveTo(14,-18,15,-10);ctx.lineTo(-15,-10);ctx.quadraticCurveTo(-14,-18,0,-35);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='#ef4444';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-35);ctx.lineTo(0,-43);ctx.stroke();
+ ctx.fillStyle='#64748b';ctx.beginPath();ctx.arc(0,0,9.5,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#38bdf8';ctx.beginPath();ctx.arc(0,0,7,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#bae6fd';ctx.beginPath();ctx.arc(-2,-2,2.5,0,Math.PI*2);ctx.fill();
+ ctx.restore()
+}
+function drawBlast(){ let w=canvas.width,h=canvas.height; if(shake>0){ctx.save();ctx.translate((Math.random()-0.5)*shake,(Math.random()-0.5)*shake);shake*=0.92} else ctx.save(); if(flash>0){ctx.fillStyle='rgba(255,255,255,'+(flash*0.9)+')';ctx.fillRect(-20,-20,w+40,h+40);flash-=0.04} if(ring<240){ctx.strokeStyle='rgba(250,204,21,'+Math.max(0,1-ring/240)+')';ctx.lineWidth=7;ctx.beginPath();ctx.arc(blastX,blastY,ring,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='rgba(239,68,68,'+Math.max(0,0.8-ring/240)+')';ctx.lineWidth=3;ctx.beginPath();ctx.arc(blastX,blastY,ring*0.7,0,Math.PI*2);ctx.stroke();ring+=8} smoke.forEach(s=>{s.r+=0.9;s.alpha-=0.008;ctx.fillStyle='rgba(100,116,139,'+Math.max(0,s.alpha)+')';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()}); particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=0.08;p.alpha-=0.018;ctx.globalAlpha=Math.max(0,p.alpha);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1; frags.forEach(f=>{f.x+=f.vx;f.y+=f.vy;f.vy+=0.25;f.rot+=f.vr;f.alpha-=0.01;ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.rot*Math.PI/180);ctx.globalAlpha=Math.max(0,f.alpha);ctx.fillStyle='#ef4444';ctx.fillRect(-10,-4,20,8);ctx.fillStyle='#f8fafc';ctx.fillRect(-4,-8,8,16);ctx.restore()});ctx.globalAlpha=1; ctx.restore(); }
+function loop(){
+ let now=Date.now(),w=canvas.width,h=canvas.height;
+ if(state==='COUNTDOWN'){
+  let el=now-countdownStart;let sec=Math.max(1,Math.ceil((5000-el)/1000));
+  drawEnv(0);drawRocket(w/2,h-102,0,false);
+  document.getElementById('centerHud').innerHTML=`<div class="ring">${sec}</div><div class="bet-label">Betting</div>`;
+  areas.forEach((a,i)=>{ if(a.auto && !a.queued) autoPlaceBet(i); });
+  if(el>=5000){state='FLYING';flightStart=now;multiplier=1;crashPoint=genCrash();areas.forEach(a=>{if(a.queued){a.active=true;a.queued=false;a.cashedOut=false}else{a.active=false}});livePlayers=genPlayers();renderLB();setMsg('Flying','info');updateBtns();startEngine();}
+ } else if(state==='FLYING'){
+  let sec=(now-flightStart)/1000;multiplier=Math.pow(Math.E,0.16*sec);
+  livePlayers.forEach(p=>{if(!p.won&&multiplier>=p.target){p.won=true;renderLB()}});
+  areas.forEach((a,i)=>{ if(a.auto && a.active && !a.cashedOut && multiplier>=a.autoX){ a.cashedOut=true; if(multiplier>=10){setMsg('💥 10x ke baad LOSS','lose');a.active=false;crashPoint=multiplier;return} let win=Math.round(a.bet*multiplier*100)/100; balance=Math.round((balance+win)*100)/100; updBal(); s999_update(Math.round(win)); playCash(); setMsg('WIN +'+win.toFixed(2),'win'); document.getElementById('winMult').textContent=a.autoX.toFixed(2)+'x (Auto)'; document.getElementById('winAmt').textContent='+ '+win.toFixed(2)+' PKR'; document.getElementById('winOverlay').classList.add('show'); }});
+  let pr=Math.min(1,sec/6.5);let rx=w*0.45+pr*(w*0.34);let ry=(h-105)-Math.pow(pr,0.8)*(h*0.48)+Math.sin(now*0.008)*4;
+  engineUp(pr);
+  if(multiplier>=crashPoint){
+   multiplier=crashPoint;state='EXPLODED';explodedTime=now;spawnBlast(rx,ry);playBlast();history.push(multiplier);if(history.length>8)history.shift();renderHistory();
+   let lost=areas.filter(a=>a.active&&!a.cashedOut).length;if(lost>0)setMsg('💥 BLAST','lose');else setMsg('💥 BLAST','lose');
+   areas.forEach(a=>{a.active=false;a.bet=0});updateBtns();
+  } else {
+   drawEnv(pr);
+   let tx=w*0.38,ty=h*0.56;let g=ctx.createLinearGradient(tx,ty,rx,ry);g.addColorStop(0,'rgba(251,146,60,0)');g.addColorStop(0.5,'rgba(250,204,21,.8)');g.addColorStop(1,'#fff');ctx.strokeStyle=g;ctx.lineWidth=11;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(tx,ty);ctx.quadraticCurveTo(rx-45,ty-10,rx,ry);ctx.stroke();drawRocket(rx,ry,0.68,true);
+   document.getElementById('centerHud').innerHTML=`<div class="live">${multiplier.toFixed(2)}X</div>`;updateBtns();
+  }
+ } else if(state==='EXPLODED'){
+  let el=now-explodedTime;drawEnv(0.85);drawBlast();
+  document.getElementById('centerHud').innerHTML=`<div class="expl">${multiplier.toFixed(2)}X</div><div class="banner">ROCKET<br>EXPLODED 💥</div>`;
+  if(el>=3000){state='COUNTDOWN';countdownStart=now;setMsg('Betting','info');renderLB();updateBtns()}
+ }
+ requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>
