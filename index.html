@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>S999 Crash</title>
+<title>WG Rocket Crash</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;user-select:none}
 body{background:#070b18;color:#fff;display:flex;justify-content:center;align-items:center;min-height:100vh}
@@ -27,6 +27,9 @@ body{background:#070b18;color:#fff;display:flex;justify-content:center;align-ite
 .splash2-bottom{width:100%;text-align:center}.pct{display:inline-block;background:#16b82a;color:#fff;font-size:.78rem;font-weight:800;padding:2px 10px;border-radius:4px;margin-bottom:6px}
 .splash2-bar{width:100%;height:7px;background:rgba(0,0,0,.35);border-radius:6px;overflow:hidden;margin-bottom:10px}.splash2-fill{height:100%;width:0%;background:#16b82a}
 .edu{font-size:.85rem;font-weight:600;margin-bottom:14px;text-shadow:0 1px 4px rgba(0,0,0,.4)}.cert{display:flex;gap:12px;background:rgba(15,23,42,.7);padding:10px;border-radius:10px;font-size:.72rem;color:#cbd5e1;text-align:left}
+.continueBtn{margin-top:14px;background:linear-gradient(90deg,#16b82a,#22c55e);border:none;color:#fff;padding:16px 0;width:100%;border-radius:30px;font-size:24px;font-weight:900;cursor:pointer;box-shadow:0 0 25px rgba(22,184,42,.8);animation:btnPulse 1.2s infinite}
+@keyframes btnPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.continueBtn:active{transform:scale(.97)}
 .top-nav{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:linear-gradient(180deg,#1e3a8a,#2f54b8)}
 .clock{font-size:.88rem;font-weight:600;color:#dbeafe}.h-center{text-align:center}.round-id{font-size:.6rem;color:#bfdbfe}.h-title{font-size:1.45rem;font-weight:900;font-style:italic;background:linear-gradient(180deg,#fef08a,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .menuWrap{position:relative}.menuBtn{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.3);color:#fff;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer}
@@ -48,7 +51,7 @@ body{background:#070b18;color:#fff;display:flex;justify-content:center;align-ite
 .mode-tabs{display:flex;flex-direction:column;width:34px;background:#152442;border-right:1px solid #2e4c85}.mode-tab{flex:1;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:#93c5fd;cursor:pointer}.mode-tab.active{background:linear-gradient(180deg,#3b82f6,#1d4ed8);color:#fff}
 .body{flex:1;padding:7px 10px;display:flex;flex-direction:column;gap:6px;min-width:0}.top-row{display:flex;gap:8px;align-items:center;justify-content:space-between}.col{flex:1;min-width:0}.a-title{text-align:center;font-size:.75rem;color:#bfdbfe;font-weight:700;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stepper{display:flex;align-items:center;justify-content:space-between;background:#13203b;padding:4px 8px;border-radius:16px;border:1px solid #2b4575}.mod{width:24px;height:24px;border-radius:50%;border:none;background:#16a34a;color:#fff;font-weight:900;cursor:pointer;flex-shrink:0}
-.bet-input{width:60px;background:transparent;border:none;color:#fff;text-align:center;font-size:1rem;font-weight:800;outline:none}.bet-input:disabled{opacity:.4}
+.bet-input{width:72px;background:transparent;border:none;color:#fff;text-align:center;font-size:1rem;font-weight:800;outline:none}.bet-input:disabled{opacity:.4}
 .autoBox{display:none;align-items:center;justify-content:center;gap:6px;background:#0f1a33;border:1px solid rgba(250,204,21,.4);border-radius:9px;padding:7px 9px}
 .autoBox.show{display:flex}
 .autoBox input{width:68px;background:#0a1128;border:1px solid #3a3f52;color:#fff;padding:6px 4px;border-radius:6px;text-align:center;font-weight:900;font-size:14px;outline:none}
@@ -67,59 +70,46 @@ body{background:#070b18;color:#fff;display:flex;justify-content:center;align-ite
 <div class="splash" id="splash1"><div class="wg-big"><span class="w">W</span><span class="g">G</span></div><div class="wg-sub">Win Gaming</div><div class="bar-track"><div class="bar-fill" id="splash1Bar"></div></div></div>
 <div class="splash" id="splash2" style="background:linear-gradient(180deg,#1e3a8a,#3b82f6 45%,#7dd3fc 80%,#fef08a);justify-content:space-between;padding:45px 20px 25px"><div style="text-align:center;margin-top:15px"><div style="font-size:1.45rem;font-weight:900;font-style:italic;color:#fff">WG</div><div class="crash-gold">CRASH</div>
 <div class="splashRocket"><div class="orbit"></div><div class="star1">✨</div><div class="star2">⭐</div><div class="rocket">🚀</div></div>
-</div><div style="width:100%;text-align:center"><div class="pct" id="splash2Pct">0%</div><div class="splash2-bar" style="width:100%;height:7px;background:rgba(0,0,0,.35);border-radius:6px;overflow:hidden;margin-bottom:10px"><div class="splash2-fill" id="splash2Bar" style="height:100%;width:0%;background:#16b82a"></div></div><div class="edu">A game for fun, a game for education</div><div class="cert"><div style="font-size:1.7rem;font-weight:900;font-style:italic;color:#22c55e">WG</div><div><strong style="color:#fff">Trusted | Certified GLI • bmm testlabs</strong><br/>Certified by leading global authorities, ensuring 100% fair gameplay</div></div></div></div>
-
+</div><div style="width:100%;text-align:center"><div class="pct" id="splash2Pct">0%</div><div class="splash2-bar" style="width:100%;height:7px;background:rgba(0,0,0,.35);border-radius:6px;overflow:hidden;margin-bottom:10px"><div class="splash2-fill" id="splash2Bar" style="height:100%;width:0%;background:#16b82a"></div></div><div class="edu">A game for fun, a game for education</div><div class="cert"><div style="font-size:1.7rem;font-weight:900;font-style:italic;color:#22c55e">WG</div><div><strong style="color:#fff">Trusted | Certified GLI • bmm testlabs</strong><br/>Certified by leading global authorities, ensuring 100% fair gameplay</div></div><button class="continueBtn" id="continueBtn" onclick="goContinue()">▶ CONTINUE</button></div></div>
+<audio id="sndMusic" preload="auto" loop playsinline src="https://files.catbox.moe/1i3p9d.mp3"></audio>
 <div class="top-nav"><div class="clock" id="clockText">06:36</div><div class="h-center"><div class="round-id">S999 - CRASH</div><div class="h-title">CRASH</div></div><div class="menuWrap"><button class="menuBtn" onclick="toggleMenu(event)">⋮</button><div class="menuDrop" id="menuDrop"><button onclick="toggleSound()"><span>🔊 Sound</span><span id="soundState" class="on">ON</span></button><button onclick="toggleMusic()"><span>🎵 Music</span><span id="musicState" class="on">ON</span></button><button onclick="testBlastSound()">💥 Test Blast <span>▶</span></button><button onclick="openHelp()">❓ Help <span>›</span></button></div></div></div>
-
 <div class="view"><div class="hist" id="historyStrip"></div><div class="lb" id="leaderboardBox"></div><div class="hud" id="centerHud"></div><div class="betMsg info" id="betMsg">Betting</div><canvas id="crashCanvas"></canvas></div>
-
 <div class="betAreas">
-<div class="bet-card"><div class="mode-tabs"><div class="mode-tab active" id="modeM0" onclick="toggleMode(0,'manual',this)">Manual</div><div class="mode-tab" id="modeA0" onclick="toggleMode(0,'auto',this)">Auto</div></div><div class="body"><div class="top-row"><div class="col"><div class="a-title">Area 1 <span id="autoTag0"></span></div><div class="stepper"><span style="font-size:.75rem;color:#93c5fd">Bet</span><button class="mod" onclick="adjustBet(0,0.5)">1/2</button><input type="number" class="bet-input" id="betInput0" value="10" min="1" max="1000"/><button class="mod" onclick="adjustBet(0,2)">x2</button></div></div><button class="action orange" id="btnArea0" onclick="handleAreaClick(0)">Betting</button></div><div class="autoBox" id="autoBox0"><input id="autoX0" value="2.00" type="number" step="0.1" min="1.1" /><span class="x">x</span></div><div class="chips"><button class="chip" onclick="setQuickBet(0,20)">20</button><button class="chip" onclick="setQuickBet(0,100)">100</button><button class="chip" onclick="setQuickBet(0,500)">500</button><button class="chip" onclick="setQuickBet(0,1000)">1,000</button></div></div></div>
-<div class="bet-card"><div class="mode-tabs"><div class="mode-tab active" id="modeM1" onclick="toggleMode(1,'manual',this)">Manual</div><div class="mode-tab" id="modeA1" onclick="toggleMode(1,'auto',this)">Auto</div></div><div class="body"><div class="top-row"><div class="col"><div class="a-title">Area 2 <span id="autoTag1"></span></div><div class="stepper"><span style="font-size:.75rem;color:#93c5fd">Bet</span><button class="mod" onclick="adjustBet(1,0.5)">1/2</button><input type="number" class="bet-input" id="betInput1" value="10" min="1" max="1000"/><button class="mod" onclick="adjustBet(1,2)">x2</button></div></div><button class="action orange" id="btnArea1" onclick="handleAreaClick(1)">Betting</button></div><div class="autoBox" id="autoBox1"><input id="autoX1" value="2.00" type="number" step="0.1" min="1.1" /><span class="x">x</span></div><div class="chips"><button class="chip" onclick="setQuickBet(1,20)">20</button><button class="chip" onclick="setQuickBet(1,100)">100</button><button class="chip" onclick="setQuickBet(1,500)">500</button><button class="chip" onclick="setQuickBet(1,1000)">1,000</button></div></div></div>
+<div class="bet-card"><div class="mode-tabs"><div class="mode-tab active" id="modeM0" onclick="toggleMode(0,'manual',this)">Manual</div><div class="mode-tab" id="modeA0" onclick="toggleMode(0,'auto',this)">Auto</div></div><div class="body"><div class="top-row"><div class="col"><div class="a-title">Area 1 <span id="autoTag0"></span></div><div class="stepper"><span style="font-size:.75rem;color:#93c5fd">Bet</span><button class="mod" onclick="adjustBet(0,0.5)">1/2</button><input type="number" class="bet-input" id="betInput0" value="20" min="1" max="1000"/><button class="mod" onclick="adjustBet(0,2)">x2</button></div></div><button class="action orange" id="btnArea0" onclick="handleAreaClick(0)">Betting</button></div><div class="autoBox" id="autoBox0"><input id="autoX0" value="2.00" type="number" step="0.1" min="1.1" /><span class="x">x</span></div><div class="chips" id="chips0"><button class="chip" onclick="setQuickBet(0,200)">200</button><button class="chip" onclick="setQuickBet(0,400)">400</button><button class="chip" onclick="setQuickBet(0,1000)">1,000</button><button class="chip" onclick="setQuickBet(0,2000)">2,000</button></div></div></div>
+<div class="bet-card"><div class="mode-tabs"><div class="mode-tab active" id="modeM1" onclick="toggleMode(1,'manual',this)">Manual</div><div class="mode-tab" id="modeA1" onclick="toggleMode(1,'auto',this)">Auto</div></div><div class="body"><div class="top-row"><div class="col"><div class="a-title">Area 2 <span id="autoTag1"></span></div><div class="stepper"><span style="font-size:.75rem;color:#93c5fd">Bet</span><button class="mod" onclick="adjustBet(1,0.5)">1/2</button><input type="number" class="bet-input" id="betInput1" value="20" min="1" max="1000"/><button class="mod" onclick="adjustBet(1,2)">x2</button></div></div><button class="action orange" id="btnArea1" onclick="handleAreaClick(1)">Betting</button></div><div class="autoBox" id="autoBox1"><input id="autoX1" value="2.00" type="number" step="0.1" min="1.1" /><span class="x">x</span></div><div class="chips" id="chips1"><button class="chip" onclick="setQuickBet(1,200)">200</button><button class="chip" onclick="setQuickBet(1,400)">400</button><button class="chip" onclick="setQuickBet(1,1000)">1,000</button><button class="chip" onclick="setQuickBet(1,2000)">2,000</button></div></div></div>
 </div>
-
-<div class="footer"><div class="balD">☪ <span id="balanceDisplay">100.00</span> PKR</div></div>
+<div class="footer"><div class="balD">☪ <span id="balanceDisplay">100.00</span> <span class="curTxt">PKR</span></div></div>
 </div>
-
 <div class="winOverlay" id="winOverlay" onclick="closeWin()"><div class="winCard" onclick="event.stopPropagation()"><div class="big">🚀</div><div class="m" id="winMult">2.50x</div><div class="amt" id="winAmt">+ 25 PKR</div><div style="letter-spacing:2px;font-weight:900;color:#cbd5e1;margin-top:6px">WIN</div><button onclick="closeWin()">OK</button></div></div>
-
 <div class="helpOverlay" id="helpOverlay"><div class="helpHead"><button onclick="closeHelp()">←</button><b>🚀 S999 CRASH <span style="color:#facc15">HELP</span></b></div><div class="helpBody">
 <div class="helpHero"><div class="big">🚀</div><h2>CRASH - Poora Guide</h2><p>Aaram se parho, sab samajh aa jayega</p><div style="margin-top:10px"><span class="helpTag">Betting</span> <span class="helpTag" style="background:#3b82f6">Flying</span> <span class="helpTag" style="background:#f59e0b;color:#000">Cash Out</span> <span class="helpTag" style="background:#ef4444">Blast</span></div></div>
-
 <div class="helpCard"><h3>👋 1. Khush Amdeed!</h3><p>Ye S999 CRASH hai. Upar Rocket urta hai, neeche aapki Bet chalti hai. Rocket jitna upar jayega, Multiplier utna barhega. Aapko Rocket ke Blast hone se pehle Cash Out karna hai. Blast ke baad Bet gayi, Cash Out ke baad WIN aapki.</p><p style="margin-top:8px">Ye game sirf fun ke liye hai. Choti Bet se khelo, sukoon se khelo.</p></div>
-
-<div class="helpCard"><h3>🎮 2. Screen Kya Kya Hai?</h3><ul><li><b>Upar History:</b> Pichle Round ke X - 1.86x, 9.39x, 2.04x... Is se andaza hota hai pichle Round kaise gaye.</li><li><b>Left List:</b> Dusre Players - unki Bet aur WIN. Ye sirf dekhne ke liye hai.</li><li><b>Beech me Rocket + X:</b> 1.00x se shuru hota hai, 1.50x, 2.00x, 5.00x tak jata hai.</li><li><b>Neeche Area 1 + Area 2:</b> Dono alag alag Bet hain. Dono me alag Bet laga sakte ho.</li><li><b>Sab se Neeche Balance:</b> Aapke paas kitne PKR hain.</li></ul></div>
-
-<div class="helpCard"><h3>💰 3. Betting - Bet Kaise Lagayen?</h3><p>Bet sirf <b>Betting Time</b> me lagti hai, jab upar 5,4,3,2,1 chal raha ho.</p><ul><li>Bet likho - jaise 10, 20, 100</li><li>Ya neeche wale button dabao - 20, 100, 500, 1000</li><li>1/2 dabao to Bet aadhi, x2 dabao to Bet double</li><li><b>Betting</b> wala button dabao - Bet lag jayegi, Balance se kat jayegi</li><li>Button <b>Laal Cancel</b> ban jayega - Cancel dabao to paise wapis</li></ul><div class="helpEx"><b>Bet Limit</b><br>Kam se kam <b>1 PKR</b><br>Zyada se zyada <b>1,000 PKR</b><br>Balance se zyada Bet nahi lagegi</div></div>
-
-<div class="helpCard"><h3>🚀 4. Flying - Rocket Urna</h3><p>Betting khatam hote hi Rocket urta hai. Multiplier barhta hai: 1.00x → 1.20x → 1.50x → 2.00x → 3.00x...</p><p>Flying me Bet ka button <b>Hara Cash Out</b> ban jata hai. Usme aapki abhi wali WIN likhi hoti hai - jaise Bet 10 hai aur abhi 1.50x hai to 15.00 likha hoga.</p><p>Flying me nayi Bet nahi lagti. Sirf Cash Out hota hai.</p></div>
-
-<div class="helpCard"><h3>💚 5. Cash Out - WIN Kaise Len?</h3><p>Jab dil kare, <b>Cash Out</b> dabao. WIN turant Balance me aa jayegi aur saamne WIN Card ayega.</p><div class="helpEx"><b>Bet x Multiplier = WIN</b><br>Bet 10, 1.50x par Cash Out = <b>15 PKR</b><br>Bet 10, 2.00x par Cash Out = <b>20 PKR</b><br>Bet 10, 2.50x par Cash Out = <b>25 PKR</b><br>Bet 100, 1.50x par Cash Out = <b>150 PKR</b><br>Bet 100, 3.00x par Cash Out = <b>300 PKR</b></div><p style="margin-top:8px">Jitni der karoge, WIN utni bari, lekin Blast ka khatra bhi utna zyada. Is liye jaldi Cash Out karna behtar hai.</p></div>
-
+<div class="helpCard"><h3>🎮 2. Screen Kya Kya Hai?</h3><ul><li><b>Upar History:</b> Pichle Round ke X - 1.86x, 9.39x, 2.04x... Is se andaza hota hai pichle Round kaise gaye.</li><li><b>Left List:</b> Dusre Players - unki Bet aur WIN. Ye sirf dekhne ke liye hai.</li><li><b>Beech me Rocket + X:</b> 1.00x se shuru hota hai, 1.50x, 2.00x, 5.00x tak jata hai.</li><li><b>Neeche Area 1 + Area 2:</b> Dono alag alag Bet hain. Dono me alag Bet laga sakte ho.</li><li><b>Sab se Neeche Balance:</b> Aapke paas kitne <span class="curTxt">PKR</span> hain.</li></ul></div>
+<div class="helpCard"><h3>💰 3. Betting - Bet Kaise Lagayen?</h3><p>Bet sirf <b>Betting Time</b> me lagti hai, jab upar 5,4,3,2,1 chal raha ho.</p><ul><li>Bet likho - jaise <span class="exDef">20</span></li><li>Ya neeche wale button dabao</li><li>1/2 dabao to Bet aadhi, x2 dabao to Bet double</li><li><b>Betting</b> wala button dabao - Bet lag jayegi, Balance se kat jayegi</li><li>Button <b>Laal Cancel</b> ban jayega - Cancel dabao to paise wapis</li></ul><div class="helpEx"><b>Bet Limit</b><br>Kam se kam <b><span id="limMin">16</span> <span class="curTxt">PKR</span></b><br>Zyada se zyada <b><span id="limMax">30,000</span> <span class="curTxt">PKR</span></b><br>Balance se zyada Bet nahi lagegi</div></div>
+<div class="helpCard"><h3>🚀 4. Flying - Rocket Urna</h3><p>Betting khatam hote hi Rocket urta hai. Multiplier barhta hai: 1.00x → 1.20x → 1.50x → 2.00x → 3.00x...</p><p>Flying me Bet ka button <b>Hara Cash Out</b> ban jata hai. Usme aapki abhi wali WIN likhi hoti hai.</p><p>Flying me nayi Bet nahi lagti. Sirf Cash Out hota hai.</p></div>
+<div class="helpCard"><h3>💚 5. Cash Out - WIN Kaise Len?</h3><p>Jab dil kare, <b>Cash Out</b> dabao. WIN turant Balance me aa jayegi aur saamne WIN Card ayega.</p><div class="helpEx"><b>Bet x Multiplier = WIN</b><br>Bet <span class="exDef">20</span>, 1.50x par Cash Out = <b><span class="exWin1">30</span> <span class="curTxt">PKR</span></b><br>Bet <span class="exDef">20</span>, 2.00x par Cash Out = <b><span class="exWin2">40</span> <span class="curTxt">PKR</span></b><br>Bet <span class="exDef">20</span>, 2.50x par Cash Out = <b><span class="exWin25">50</span> <span class="curTxt">PKR</span></b></div><p style="margin-top:8px">Jitni der karoge, WIN utni bari, lekin Blast ka khatra bhi utna zyada. Is liye jaldi Cash Out karna behtar hai.</p></div>
 <div class="helpCard"><h3>💥 6. Blast - Rocket Phatna</h3><p>Rocket kisi bhi waqt Blast ho sakta hai. Kabhi 1.10x par, kabhi 2.00x par, kabhi 10.00x par. Kisi ko pehle se nahi pata.</p><ul><li>Blast se pehle Cash Out kar liya = WIN aapki</li><li>Blast ho gaya aur Cash Out nahi kiya = Bet gayi, 0 WIN</li><li>Blast ke baad 3 second ruk kar naya Round shuru hota hai</li><li>Blast par Bara Flash + Ring + Dhuan + Awaz ayegi</li></ul></div>
-
-<div class="helpCard"><h3>🤖 7. AUTO - Bilkul Sahi Samjho</h3><p>Auto is liye hai ke aapko baar baar dabana na pade. <b>Auto ka matlab ye hai:</b></p><ul><li><b>Auto dabao</b> to neeche sirf ek box ayega - jaise <b>2.00 x</b></li><li>Wahan likho ke kis X par Cash Out ho - 1.50, 2.00, 3.00, jo dil kare</li><li>Uske baad <b>Bet khud lagegi</b> har Round me</li><li><b>Jab tak wo X nahi ayega, Cash Out NAHI hoga.</b> Rocket 1.10x, 1.50x, 1.90x se guzarta jayega, Cash Out rukega.</li><li><b>Jab wo X aa jayega, tabhi Cash Out hoga.</b> Misal: Auto 2.00x likha hai to 2.00x aate hi khud Cash Out ho jayega.</li><li>Agar Blast us X se pehle ho gaya - jaise Auto 2.00x hai aur Blast 1.50x par ho gaya - to Bet gayi, kyunki Cash Out ka waqt aaya hi nahi.</li><li>Agar Auto band karna hai to wapis <b>Manual</b> dabao.</li></ul><div class="helpEx"><b>Auto Misal - 1</b><br>Bet 10, Auto 2.00x<br>Rocket 2.00x tak gaya = <b>20 PKR WIN khud</b><br><br><b>Auto Misal - 2</b><br>Bet 10, Auto 3.00x<br>Rocket 1.80x par Blast = <b>Bet gayi, Cash Out hua hi nahi</b><br><br><b>Auto Misal - 3</b><br>Area 1 me Auto 1.50x, Area 2 me Auto 3.00x<br>Dono alag alag kaam karenge</div><p style="margin-top:8px">Auto me bhi Cancel ho sakta hai - Betting me Laal Cancel dabao to Bet wapis.</p></div>
-
+<div class="helpCard"><h3>🤖 7. AUTO - Bilkul Sahi Samjho</h3><p>Auto is liye hai ke aapko baar baar dabana na pade. <b>Auto ka matlab ye hai:</b></p><ul><li><b>Auto dabao</b> to neeche sirf ek box ayega - jaise <b>2.00 x</b></li><li>Wahan likho ke kis X par Cash Out ho - 1.50, 2.00, 3.00, jo dil kare</li><li>Uske baad <b>Bet khud lagegi</b> har Round me</li><li><b>Jab tak wo X nahi ayega, Cash Out NAHI hoga.</b> Rocket 1.10x, 1.50x, 1.90x se guzarta jayega, Cash Out rukega.</li><li><b>Jab wo X aa jayega, tabhi Cash Out hoga.</b> Misal: Auto 2.00x likha hai to 2.00x aate hi khud Cash Out ho jayega.</li><li>Agar Blast us X se pehle ho gaya - jaise Auto 2.00x hai aur Blast 1.50x par ho gaya - to Bet gayi, kyunki Cash Out ka waqt aaya hi nahi.</li><li>Agar Auto band karna hai to wapis <b>Manual</b> dabao.</li></ul><div class="helpEx"><b>Auto Misal - 1</b><br>Bet <span class="exDef">20</span>, Auto 2.00x<br>Rocket 2.00x tak gaya = <b><span class="exWin2">40</span> <span class="curTxt">PKR</span> WIN khud</b><br><br><b>Auto Misal - 2</b><br>Bet <span class="exDef">20</span>, Auto 3.00x<br>Rocket 1.80x par Blast = <b>Bet gayi, Cash Out hua hi nahi</b><br><br><b>Auto Misal - 3</b><br>Area 1 me Auto 1.50x, Area 2 me Auto 3.00x<br>Dono alag alag kaam karenge</div><p style="margin-top:8px">Auto me bhi Cancel ho sakta hai - Betting me Laal Cancel dabao to Bet wapis.</p></div>
 <div class="helpCard"><h3>📊 8. History Aur Players</h3><p><b>History:</b> Upar wale rang batate hain - <b>Hara</b> = chota X, <b>Neela</b> = darmiyana X, <b>Orange</b> = bara X. <b>NEW</b> wala sab se aakhri Round hai.</p><p><b>Players List:</b> Left me dusre logon ki Bet dikhti hai. Ye sirf game ko zinda dikhane ke liye hai, aapki Bet par iska koi asar nahi.</p></div>
-
-<div class="helpCard"><h3>🔊 9. Sound / Music / Blast Test</h3><p>Upar <b>3 Dot (⋮)</b> me 4 cheezen hain:</p><ul><li><b>Sound ON / OFF</b> - Bet, Cash, Blast ki awaz</li><li><b>Music ON / OFF</b> - Halki dhun, peeche bajti hai</li><li><b>Test Blast</b> - Bina game ke Blast ki awaz sun lo</li><li><b>Help</b> - Yehi Guide</li></ul><p>Rocket urte waqt Engine ki awaz ayegi - jitna upar jayega, awaz utni tez hogi. Blast par Engine band ho jayega aur Dhamaka ayega.</p></div>
-
+<div class="helpCard"><h3>🔊 9. Sound / Music / Blast Test</h3><p>Upar <b>3 Dot (⋮)</b> me 4 cheezen hain:</p><ul><li><b>Sound ON / OFF</b> - Bet, Cash, Blast ki awaz</li><li><b>Music ON / OFF</b> - CONTINUE dabane par chalti hai - https://files.catbox.moe/1i3p9d.mp3</li><li><b>Test Blast</b> - Bina game ke Blast ki awaz sun lo</li><li><b>Help</b> - Yehi Guide</li></ul><p>Rocket urte waqt Engine ki awaz ayegi - jitna upar jayega, awaz utni tez hogi. Blast par Engine band ho jayega aur Dhamaka ayega.</p></div>
 <div class="helpCard"><h3>❓ 10. Aam Sawaal</h3><p><b>Rocket kab Blast hoga?</b> Kisi ko nahi pata. Kabhi jaldi, kabhi der se. Yehi is game ka maza hai.</p><p><b>Dono Area me ek saath Bet laga sakte hain?</b> Haan. Area 1 aur Area 2 alag hain. Ek me Manual, dusre me Auto bhi rakh sakte ho.</p><p><b>Bet lagane ke baad badal sakte hain?</b> Betting me Cancel karke nayi Bet laga sakte ho. Flying me nahi.</p><p><b>Balance khatam ho gaya to?</b> Bet nahi lagegi. Choti Bet se khelo.</p><p><b>WIN kab milegi?</b> Cash Out dabate hi turant Balance me.</p><p><b>Auto me Bet har baar khud lagegi?</b> Haan, jab tak Auto ON hai aur Balance hai.</p></div>
-
 <div class="helpCard"><h3>🛡️ 11. Ahtiyat</h3><ul><li>Choti Bet se khelo</li><li>Jaldi Cash Out karo, lalach mat karo</li><li>Ek Round haar gaye to gussa me bari Bet mat lagao</li><li>Jeet gaye to thora ruk jao</li><li>Game ko fun samjho, pareshani mat banao</li></ul></div>
-
 <div class="helpCard" style="background:rgba(34,197,94,.12);border-color:#22c55e"><b style="color:#4ade80">💚 Tasali:</b><br>Har Round naya moka hai. Aaj nahi to kal sahi hoga. Sabar se khelo, Allah aapko kamyab kare! 🤲<br><br><b>S999 CRASH - Aapka Game, Aapki Jeet! 🚀</b></div>
 <button class="helpClose" onclick="closeHelp()">← WAPIS GAME PAR JAO</button>
 </div></div>
-
 <script>
 const canvas=document.getElementById('crashCanvas');const ctx=canvas.getContext('2d');
-let soundOn=true,musicOn=true,audioCtx=null,musicTimer=null,engineOsc=null,engineGain=null;
+let soundOn=true,musicOn=true,audioCtx=null,musicTimer=null,engineOsc=null,engineGain=null,musicStarted=false;
 function getCtx(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}
 document.addEventListener('pointerdown',()=>{try{getCtx()}catch(e){}},{once:true});
 function tone(f,d,t='sine',v=0.06,when=0){if(!soundOn)return;try{let c=getCtx(),o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(f,c.currentTime+when);o.type=t;g.gain.setValueAtTime(0.0001,c.currentTime+when);g.gain.linearRampToValueAtTime(v,c.currentTime+when+0.02);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+when+d);o.connect(g);g.connect(c.destination);o.start(c.currentTime+when);o.stop(c.currentTime+when+d+0.05)}catch(e){}}
 function musicTone(f,d,t='sine',v=0.02,when=0){if(!musicOn)return;try{let c=getCtx(),o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(f,c.currentTime+when);o.type=t;g.gain.setValueAtTime(0.0001,c.currentTime+when);g.gain.linearRampToValueAtTime(v,c.currentTime+when+0.05);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+when+d);o.connect(g);g.connect(c.destination);o.start(c.currentTime+when);o.stop(c.currentTime+when+d+0.05)}catch(e){}}
-function playMusic(){clearInterval(musicTimer);if(!musicOn)return;let notes=[440,523,659,784,659,523,587,659];let idx=0;musicTimer=setInterval(()=>{musicTone(notes[idx%notes.length],0.9,'sine',0.018);if(idx%4===0)musicTone(220,1.0,'sine',0.010);idx++},750)}
+function playMusic(){let m=document.getElementById('sndMusic');if(!m||!musicOn||!musicStarted)return;m.muted=false;m.volume=0.6;if(m.paused){m.play().catch(()=>{setTimeout(playMusic,500);});}}
+function stopMusic(){let m=document.getElementById('sndMusic');if(m)m.pause();}
+function goContinue(){musicStarted=true;let s=document.getElementById('splash2');s.classList.add('hidden');playMusic();getCtx();}
+setInterval(()=>{if(!musicStarted)return;let m=document.getElementById('sndMusic');if(m&&musicOn&&m.paused){m.muted=false;m.play().catch(()=>{});}},1000);
+document.addEventListener('click',()=>{if(musicStarted){playMusic();getCtx();}});
+document.addEventListener('touchstart',()=>{if(musicStarted){playMusic();getCtx();}});
 function playBet(){tone(660,0.12,'sine',0.06);tone(880,0.14,'sine',0.05,0.07)}
 function playCash(){stopEngine();[880,1046,1318].forEach((f,i)=>tone(f,0.25,'sine',0.07,i*0.09))}
 function startEngine(){
@@ -144,7 +134,7 @@ function playBlast(){
  try{
   stopEngine();
   let c=getCtx(); let t=c.currentTime;
-  let wasMusic=musicOn; if(wasMusic) clearInterval(musicTimer);
+  let wasMusic=musicOn&&musicStarted;
   [55,48,38].forEach((f,i)=>{
    let o=c.createOscillator(),g=c.createGain();
    o.type='sine'; o.frequency.setValueAtTime(f,t+i*0.02); o.frequency.exponentialRampToValueAtTime(26,t+0.9+i*0.02);
@@ -175,21 +165,98 @@ function testBlastSound(){ document.getElementById('menuDrop').classList.remove(
 function toggleMenu(e){e.stopPropagation();document.getElementById('menuDrop').classList.toggle('show')}
 document.addEventListener('click',()=>{document.getElementById('menuDrop').classList.remove('show')});
 function toggleSound(){soundOn=!soundOn;let s=document.getElementById('soundState');s.textContent=soundOn?'ON':'OFF';s.className=soundOn?'on':'off'; if(!soundOn)stopEngine(); if(soundOn) tone(880,0.15,'sine',0.07)}
-function toggleMusic(){musicOn=!musicOn;let s=document.getElementById('musicState');s.textContent=musicOn?'ON':'OFF';s.className=musicOn?'on':'off';if(musicOn)playMusic();else clearInterval(musicTimer)}
+function toggleMusic(){musicOn=!musicOn;let s=document.getElementById('musicState');s.textContent=musicOn?'ON':'OFF';s.className=musicOn?'on':'off';if(musicOn)playMusic();else stopMusic();}
 function openHelp(){document.getElementById('menuDrop').classList.remove('show');document.getElementById('helpOverlay').classList.add('show');history.pushState({help:true},'')}
 function closeHelp(){document.getElementById('helpOverlay').classList.remove('show');if(history.state&&history.state.help)history.back()}
 window.addEventListener('popstate',()=>{document.getElementById('helpOverlay').classList.remove('show')});
-document.addEventListener('click',()=>{if(musicOn&&!musicTimer)playMusic()},{once:true});
-
-let p1=0;const t1=setInterval(()=>{p1+=10;document.getElementById('splash1Bar').style.width=p1+'%';if(p1>=100){clearInterval(t1);document.getElementById('splash1').classList.add('hidden');let p2=0;const t2=setInterval(()=>{p2+=8;let c=Math.min(100,p2);document.getElementById('splash2Bar').style.width=c+'%';document.getElementById('splash2Pct').textContent=c+'%';if(c>=100){clearInterval(t2);setTimeout(()=>document.getElementById('splash2').classList.add('hidden'),250)}},90)}},90);
+let p1=0;const t1=setInterval(()=>{p1+=10;document.getElementById('splash1Bar').style.width=p1+'%';if(p1>=100){clearInterval(t1);document.getElementById('splash1').classList.add('hidden');let p2=0;const t2=setInterval(()=>{p2+=8;let c=Math.min(100,p2);document.getElementById('splash2Bar').style.width=c+'%';document.getElementById('splash2Pct').textContent=c+'%';if(c>=100){clearInterval(t2);}},90)}},90);
 setInterval(()=>{const d=new Date();document.getElementById('clockText').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')},1000);
-
 // --- S999 CONNECT - BALANCE EK HI SERVER SE ---
 let SUPABASE_URL = 'https://npbddzvajobwtbelialw.supabase.co';
 let SUPABASE_KEY = 'sb_publishable_94gVYGFNdCynYBkBsi5qsg_uFl9bNSg';
 let GAME_SECRET = 'S999-GAME-786-SECRET';
 let UID = new URLSearchParams(location.search).get('uid') || new URLSearchParams(location.search).get('id') || localStorage.getItem('s999_uid') || '';
 if(UID){ localStorage.setItem('s999_uid', UID); }
+// --- MULTI CURRENCY - BASE = PAKISTAN 16 PKR MIN / 30000 PKR MAX ---
+let CUR_TABLE = {
+  'PKR':{min:16,max:30000,maxWin:10000000,def:20,dec:2,step:10,quick:[200,400,1000,2000],qlabel:['200','400','1,000','2,000'],lb:[50,100,200,500,1000,2000]},
+  'IDR':{min:1000,max:1800000,maxWin:600000000,def:10000,dec:0,step:1000,quick:[10000,50000,100000,500000],qlabel:['10K','50K','100K','500K'],lb:[10000,20000,50000,100000,200000,500000]},
+  'MYR':{min:0.30,max:500,maxWin:160000,def:1,dec:2,step:0.10,quick:[5,10,50,100],qlabel:['5','10','50','100'],lb:[1,2,5,10,20,50]},
+  'INR':{min:5,max:9400,maxWin:3100000,def:10,dec:2,step:1,quick:[50,100,500,1000],qlabel:['50','100','500','1K'],lb:[10,20,50,100,200,500]},
+  'JPY':{min:10,max:16500,maxWin:5400000,def:20,dec:0,step:10,quick:[100,500,1000,5000],qlabel:['100','500','1K','5K'],lb:[20,50,100,200,500,1000]},
+  'CNY':{min:0.50,max:760,maxWin:250000,def:2,dec:2,step:0.10,quick:[5,10,50,100],qlabel:['5','10','50','100'],lb:[2,5,10,20,50,100]},
+  'QAR':{min:0.20,max:390,maxWin:130000,def:1,dec:2,step:0.10,quick:[2,5,20,50],qlabel:['2','5','20','50'],lb:[1,2,5,10,20,50]},
+  'EUR':{min:0.05,max:100,maxWin:32000,def:0.20,dec:2,step:0.05,quick:[1,2,5,10],qlabel:['1','2','5','10'],lb:[0.5,1,2,5,10,20]},
+  'USDT':{min:0.05,max:107,maxWin:35000,def:0.20,dec:2,step:0.05,quick:[1,2,5,10],qlabel:['1','2','5','10'],lb:[0.5,1,2,5,10,20]},
+  'USD':{min:0.05,max:107,maxWin:35000,def:0.20,dec:2,step:0.05,quick:[1,2,5,10],qlabel:['1','2','5','10'],lb:[0.5,1,2,5,10,20]}
+};
+function detectCUR(){
+  let qs = new URLSearchParams(location.search);
+  let q = (qs.get('cur')||qs.get('currency')||qs.get('country')||qs.get('cc')||'').toUpperCase().trim();
+  if(q==='USDT'||q==='TETHER') return 'USDT';
+  if(q==='USD'||q==='USA'||q==='UNITED STATES'||q==='AMERICA') return 'USD';
+  if(q==='EUR'||q==='EURO'||q==='EUROPE'||q==='GERMANY'||q==='FRANCE'||q==='ITALY'||q==='SPAIN'||q==='NETHERLANDS') return 'EUR';
+  if(q==='PKR'||q==='PK'||q==='PAKISTAN'||q==='PAK') return 'PKR';
+  if(q==='IDR'||q==='ID'||q==='INDONESIA') return 'IDR';
+  if(q==='MYR'||q==='MY'||q==='MALAYSIA'||q==='RM') return 'MYR';
+  if(q==='INR'||q==='IN'||q==='INDIA') return 'INR';
+  if(q==='JPY'||q==='JP'||q==='JAPAN'||q==='YEN') return 'JPY';
+  if(q==='CNY'||q==='CN'||q==='CHINA'||q==='RMB'||q==='YUAN') return 'CNY';
+  if(q==='QAR'||q==='QA'||q==='QATAR') return 'QAR';
+  if(CUR_TABLE[q]) return q;
+  let u = (UID||'').toUpperCase();
+  if(u.includes('USDT')||u.includes('_USDT_')||u.includes('-USDT-')) return 'USDT';
+  if(u.includes('_USD_')||u.includes('-USD-')||u.includes('_US_')) return 'USD';
+  if(u.includes('_EUR_')||u.includes('-EUR-')||u.includes('_EU_')) return 'EUR';
+  if(u.includes('_PK_')||u.includes('-PK-')||u.includes('_PK-')||u.includes('-PK_')) return 'PKR';
+  if(u.includes('_ID_')||u.includes('-ID-')||u.includes('_ID-')||u.includes('-ID_')) return 'IDR';
+  if(u.includes('_MY_')||u.includes('-MY-')||u.includes('_MYR_')) return 'MYR';
+  if(u.includes('_IN_')||u.includes('-IN-')||u.includes('_INR_')) return 'INR';
+  if(u.includes('_JP_')||u.includes('-JP-')||u.includes('_JPY_')) return 'JPY';
+  if(u.includes('_CN_')||u.includes('-CN-')||u.includes('_CNY_')) return 'CNY';
+  if(u.includes('_QA_')||u.includes('-QA-')||u.includes('_QAR_')) return 'QAR';
+  if(u.startsWith('974')) return 'QAR';
+  if(u.startsWith('92')) return 'PKR';
+  if(u.startsWith('62')) return 'IDR';
+  if(u.startsWith('60')) return 'MYR';
+  if(u.startsWith('91')) return 'INR';
+  if(u.startsWith('81')) return 'JPY';
+  if(u.startsWith('86')) return 'CNY';
+  if(u.startsWith('33')||u.startsWith('34')||u.startsWith('39')||u.startsWith('49')||u.startsWith('31')||u.startsWith('32')) return 'EUR';
+  if(u.startsWith('PK')) return 'PKR';
+  if(u.startsWith('ID')) return 'IDR';
+  if(u.startsWith('MY')) return 'MYR';
+  if(u.startsWith('IN')) return 'INR';
+  if(u.startsWith('JP')) return 'JPY';
+  if(u.startsWith('CN')) return 'CNY';
+  if(u.startsWith('QA')) return 'QAR';
+  if(u.startsWith('US')) return 'USD';
+  if(u.startsWith('EU')) return 'EUR';
+  if(UID){ let s = localStorage.getItem('s999_cur_'+UID); if(CUR_TABLE[s]) return s; }
+  let old = localStorage.getItem('s999_cur'); if(CUR_TABLE[old]) return old;
+  return 'PKR';
+}
+let CUR = detectCUR();
+localStorage.setItem('s999_cur',CUR);
+if(UID) localStorage.setItem('s999_cur_'+UID,CUR);
+let LIMITS = CUR_TABLE[CUR] || CUR_TABLE['PKR'];
+function fmtNum(n,dec){ if(dec===undefined) dec=LIMITS.dec; return n.toLocaleString('en-US',{minimumFractionDigits:dec, maximumFractionDigits:dec}); }
+function fmt(n){return fmtNum(n,2)}
+function applyCur(){document.querySelectorAll('.curTxt').forEach(e=>e.innerText=CUR);
+  let lm=document.getElementById('limMin'); if(lm) lm.innerText=fmtNum(LIMITS.min);
+  let lx=document.getElementById('limMax'); if(lx) lx.innerText=fmtNum(LIMITS.max);
+  let def=LIMITS.def;
+  document.querySelectorAll('.exDef').forEach(e=>e.innerText=fmtNum(def));
+  document.querySelectorAll('.exWin1').forEach(e=>e.innerText=fmtNum(def*1.5));
+  document.querySelectorAll('.exWin2').forEach(e=>e.innerText=fmtNum(def*2));
+  document.querySelectorAll('.exWin25').forEach(e=>e.innerText=fmtNum(def*2.5));
+  let q=LIMITS.quick, l=LIMITS.qlabel;
+  [0,1].forEach(i=>{
+    let chips=document.getElementById('chips'+i); if(chips) chips.innerHTML=q.map((v,idx)=>'<button class="chip" onclick="setQuickBet('+i+','+v+')">'+l[idx]+'</button>').join('');
+    let inp=document.getElementById('betInput'+i); if(inp){ inp.value=def; inp.min=LIMITS.min; inp.max=LIMITS.max; }
+  });
+  let wa=document.getElementById('winAmt'); if(wa) wa.innerHTML='+ '+fmtNum(def*2.5)+' '+CUR;
+}
 let balance=0,state='COUNTDOWN',countdownStart=Date.now(),flightStart=0,explodedTime=0,multiplier=1,crashPoint=1,blastX=0,blastY=0,shake=0;
 async function s999_getBalance(){
   if(!UID) return;
@@ -210,7 +277,7 @@ s999_getBalance();
 const areas=[{bet:0,queued:false,active:false,cashedOut:false,auto:false,autoX:2},{bet:0,queued:false,active:false,cashedOut:false,auto:false,autoX:2}];
 let history=[1.42,2.04,1.05,3.40,1.49,5.63,9.12];
 let totalPlayers=56;
-function genPlayers(){ totalPlayers=35+Math.floor(Math.random()*50); let arr=[]; for(let i=0;i<8;i++){ arr.push({id:'***'+Math.floor(10+Math.random()*89),amount:Math.round((50+Math.random()*2500)*100)/100,target:1.15+Math.random()*4.5,won:false}); } return arr; }
+function genPlayers(){ totalPlayers=35+Math.floor(Math.random()*50); let arr=[]; for(let i=0;i<8;i++){ let base=LIMITS.lb[Math.floor(Math.random()*LIMITS.lb.length)]; arr.push({id:'***'+Math.floor(10+Math.random()*89),amount:base,target:1.15+Math.random()*4.5,won:false}); } return arr; }
 let livePlayers=genPlayers();
 let particles=[],frags=[],smoke=[],flash=0,ring=0;
 function resize(){canvas.width=canvas.parentElement.clientWidth;canvas.height=canvas.parentElement.clientHeight}window.addEventListener('resize',resize);resize();
@@ -221,10 +288,10 @@ function setMsg(t,cls){let m=document.getElementById('betMsg');m.textContent=t;m
 function toggleMode(i,mode,el){ areas[i].auto=(mode==='auto'); el.parentElement.querySelectorAll('.mode-tab').forEach(t=>t.classList.remove('active')); el.classList.add('active'); document.getElementById('autoBox'+i).classList.toggle('show', areas[i].auto); document.getElementById('autoTag'+i).innerHTML=areas[i].auto?'<span class="autoTag">🤖 AUTO '+areas[i].autoX.toFixed(2)+'x</span>':''; if(areas[i].auto && state==='COUNTDOWN' && !areas[i].queued) autoPlaceBet(i); setMsg(areas[i].auto?'AUTO '+areas[i].autoX.toFixed(2)+'x':'Manual','info'); updateBtns(); }
 function getAutoX(i){let v=parseFloat(document.getElementById('autoX'+i).value)||2; v=Math.max(1.1,Math.min(20,v)); areas[i].autoX=v; document.getElementById('autoX'+i).value=v.toFixed(2); document.getElementById('autoTag'+i).innerHTML='<span class="autoTag">🤖 AUTO '+v.toFixed(2)+'x</span>'; return v}
 document.getElementById('autoX0').addEventListener('change',()=>getAutoX(0)); document.getElementById('autoX1').addEventListener('change',()=>getAutoX(1));
-function autoPlaceBet(i){ if(state!=='COUNTDOWN') return; if(areas[i].queued) return; let v=parseFloat(document.getElementById('betInput'+i).value)||0; if(v<1||v>1000||v>balance) { setMsg('Balance Kam','lose'); return; } balance=Math.round((balance-v)*100)/100; updBal(); s999_update(-Math.round(v)); areas[i].bet=v; areas[i].queued=true; playBet(); setMsg('Bet Lag Gayi','info'); updateBtns(); }
-function adjustBet(i,f){if(state!=='COUNTDOWN')return;let inp=document.getElementById('betInput'+i);let v=parseFloat(inp.value)||10;inp.value=Math.max(1,Math.min(1000,Math.round(v*f)))}
+function autoPlaceBet(i){ if(state!=='COUNTDOWN') return; if(areas[i].queued) return; let v=parseFloat(document.getElementById('betInput'+i).value)||0; if(v<LIMITS.min||v>LIMITS.max||v>balance) { setMsg('Balance Kam','lose'); return; } balance=Math.round((balance-v)*100)/100; updBal(); s999_update(-Math.round(v)); areas[i].bet=v; areas[i].queued=true; playBet(); setMsg('Bet Lag Gayi','info'); updateBtns(); }
+function adjustBet(i,f){if(state!=='COUNTDOWN')return;let inp=document.getElementById('betInput'+i);let v=parseFloat(inp.value)||LIMITS.def;inp.value=Math.max(LIMITS.min,Math.min(LIMITS.max,Math.round(v*f*100)/100))}
 function setQuickBet(i,a){if(state!=='COUNTDOWN')return;document.getElementById('betInput'+i).value=a}
-function handleAreaClick(i){ let a=areas[i]; if(state==='FLYING'&&a.active&&!a.cashedOut){a.cashedOut=true;if(multiplier>=10){setMsg('💥 10x ke baad LOSS','lose');a.active=false;crashPoint=multiplier;updateBtns();return}let win=Math.round(a.bet*multiplier*100)/100;balance=Math.round((balance+win)*100)/100;updBal();s999_update(Math.round(win));playCash();setMsg('WIN +'+win.toFixed(2),'win');document.getElementById('winMult').textContent=multiplier.toFixed(2)+'x';document.getElementById('winAmt').textContent='+ '+win.toFixed(2)+' PKR';document.getElementById('winOverlay').classList.add('show');updateBtns();return} if(state==='COUNTDOWN'&&a.queued){ let refund=a.bet; balance=Math.round((balance+refund)*100)/100;updBal();s999_update(Math.round(refund));a.bet=0;a.queued=false;setMsg('Cancel','info');updateBtns();return} if(state!=='COUNTDOWN'){setMsg('Flying Hai','lose');return} if(a.queued){setMsg('Bet Lagi Hai','info');return} let v=parseFloat(document.getElementById('betInput'+i).value)||0; if(v<1){setMsg('Min 1 PKR','lose');return} if(v>1000){setMsg('Max 1,000 PKR','lose');return} if(v>balance){setMsg('Balance Kam','lose');return} balance=Math.round((balance-v)*100)/100;updBal();s999_update(-Math.round(v));a.bet=v;a.queued=true;playBet();setMsg('Bet Lag Gayi','info');updateBtns(); }
+function handleAreaClick(i){ let a=areas[i]; if(state==='FLYING'&&a.active&&!a.cashedOut){a.cashedOut=true;if(multiplier>=10){setMsg('💥 10x ke baad LOSS','lose');a.active=false;crashPoint=multiplier;updateBtns();return}let win=Math.round(a.bet*multiplier*100)/100;if(win>LIMITS.maxWin)win=LIMITS.maxWin;balance=Math.round((balance+win)*100)/100;updBal();s999_update(Math.round(win));playCash();setMsg('WIN +'+win.toFixed(2),'win');document.getElementById('winMult').textContent=multiplier.toFixed(2)+'x';document.getElementById('winAmt').textContent='+ '+win.toFixed(2)+' '+CUR;document.getElementById('winOverlay').classList.add('show');updateBtns();return} if(state==='COUNTDOWN'&&a.queued){ let refund=a.bet; balance=Math.round((balance+refund)*100)/100;updBal();s999_update(Math.round(refund));a.bet=0;a.queued=false;setMsg('Cancel','info');updateBtns();return} if(state!=='COUNTDOWN'){setMsg('Flying Hai','lose');return} if(a.queued){setMsg('Bet Lagi Hai','info');return} let v=parseFloat(document.getElementById('betInput'+i).value)||0; if(v<LIMITS.min){setMsg('Min '+fmtNum(LIMITS.min)+' '+CUR,'lose');return} if(v>LIMITS.max){setMsg('Max '+fmtNum(LIMITS.max)+' '+CUR,'lose');return} if(v>balance){setMsg('Balance Kam','lose');return} balance=Math.round((balance-v)*100)/100;updBal();s999_update(-Math.round(v));a.bet=v;a.queued=true;playBet();setMsg('Bet Lag Gayi','info');updateBtns(); }
 function updateBtns(){ areas.forEach((a,i)=>{ let btn=document.getElementById('btnArea'+i);let inp=document.getElementById('betInput'+i); inp.disabled=(state==='FLYING'); if(a.auto && state==='COUNTDOWN' && !a.queued){ btn.className='action autoBtn'; btn.innerHTML='🤖 Auto<br><span style="font-size:.7rem">Bet lagegi</span>'; } else if(state==='FLYING'&&a.active&&!a.cashedOut){btn.className='action green';btn.innerHTML='Cash Out<br><span style="font-size:.8rem">'+(a.bet*multiplier).toFixed(2)+'</span>'} else if(state==='COUNTDOWN'&&a.queued){btn.className='action red';btn.innerHTML='Cancel<br><span style="font-size:.8rem">'+a.bet.toFixed(2)+'</span>'} else if(state==='FLYING'){btn.className='action orange';btn.textContent='Flying...'} else{btn.className='action orange';btn.textContent='Betting'} }); }
 function closeWin(){document.getElementById('winOverlay').classList.remove('show')}
 function genCrash(){let r=Math.random();if(r<0.12)return 1.00+Math.random()*0.05;if(r<0.55)return 1.05+Math.random()*0.55;if(r<0.80)return 1.60+Math.random()*0.90;if(r<0.93)return 2.50+Math.random()*1.50;if(r<0.98)return 4.00+Math.random()*6.00;if(r<0.995)return 10+Math.random()*20;return 30+Math.random()*70}
@@ -290,7 +357,7 @@ function loop(){
  } else if(state==='FLYING'){
   let sec=(now-flightStart)/1000;multiplier=Math.pow(Math.E,0.16*sec);
   livePlayers.forEach(p=>{if(!p.won&&multiplier>=p.target){p.won=true;renderLB()}});
-  areas.forEach((a,i)=>{ if(a.auto && a.active && !a.cashedOut && multiplier>=a.autoX){ a.cashedOut=true; if(multiplier>=10){setMsg('💥 10x ke baad LOSS','lose');a.active=false;crashPoint=multiplier;return} let win=Math.round(a.bet*multiplier*100)/100; balance=Math.round((balance+win)*100)/100; updBal(); s999_update(Math.round(win)); playCash(); setMsg('WIN +'+win.toFixed(2),'win'); document.getElementById('winMult').textContent=a.autoX.toFixed(2)+'x (Auto)'; document.getElementById('winAmt').textContent='+ '+win.toFixed(2)+' PKR'; document.getElementById('winOverlay').classList.add('show'); }});
+  areas.forEach((a,i)=>{ if(a.auto && a.active && !a.cashedOut && multiplier>=a.autoX){ a.cashedOut=true; if(multiplier>=10){setMsg('💥 10x ke baad LOSS','lose');a.active=false;crashPoint=multiplier;return} let win=Math.round(a.bet*multiplier*100)/100; if(win>LIMITS.maxWin)win=LIMITS.maxWin; balance=Math.round((balance+win)*100)/100; updBal(); s999_update(Math.round(win)); playCash(); setMsg('WIN +'+win.toFixed(2),'win'); document.getElementById('winMult').textContent=a.autoX.toFixed(2)+'x (Auto)'; document.getElementById('winAmt').textContent='+ '+win.toFixed(2)+' '+CUR; document.getElementById('winOverlay').classList.add('show'); }});
   let pr=Math.min(1,sec/6.5);let rx=w*0.45+pr*(w*0.34);let ry=(h-105)-Math.pow(pr,0.8)*(h*0.48)+Math.sin(now*0.008)*4;
   engineUp(pr);
   if(multiplier>=crashPoint){
@@ -309,7 +376,8 @@ function loop(){
  }
  requestAnimationFrame(loop);
 }
+applyCur();
 loop();
 </script>
 </body>
-</html>
+ </html>
